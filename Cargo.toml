@@ -1,0 +1,25 @@
+﻿[package]
+name = "spacesift"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+ort = "=2.0.0-rc.12"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+rmcp = { version = "1", features = ["transport-io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+
+[dev-dependencies]
+csv = "1"
+tempfile = "3"
+
+[target.'cfg(windows)'.dev-dependencies]
+junction = "1"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_ProcessStatus"] }

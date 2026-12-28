@@ -1,0 +1,84 @@
+{
+  "analyze": {
+    "analysis_id": "25602ad1-f063-46ab-827e-c1009c18edaf",
+    "cached": false,
+    "color": "RGB8",
+    "depth_status": "ready",
+    "depth_type": "relative_inverse",
+    "format": "image/jpeg",
+    "height": 624,
+    "image_id": "photo",
+    "model": "depth-anything-v2-small-quantized",
+    "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+    "transform": {
+      "input_wh": [
+        350,
+        518
+      ],
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "scale_xy": [
+        0.8413461538461539,
+        0.8301282051282052
+      ]
+    },
+    "warnings": [
+      "Relative to this image only. Higher and brighter means closer. Not metric."
+    ],
+    "width": 416
+  },
+  "compare": {
+    "a": {
+      "bounds_px": [
+        163,
+        163,
+        168,
+        168
+      ],
+      "iqr": 0.005024969577789307,
+      "median": 0.3975091278553009,
+      "sampled": 25,
+      "valid": 25,
+      "warnings": []
+    },
+    "analysis_id": "25602ad1-f063-46ab-827e-c1009c18edaf",
+    "b": {
+      "bounds_px": [
+        210,
+        368,
+        215,
+        373
+      ],
+      "iqr": 0.00439763069152832,
+      "median": 0.7703608274459839,
+      "sampled": 25,
+      "valid": 25,
+      "warnings": []
+    },
+    "closer": "b",
+    "reason": "median_inverse_depth",
+    "summary": "Region B appears closer to the camera than A."
+  },
+  "id": "14919",
+  "inspect": {
+    "analysis_id": "25602ad1-f063-46ab-827e-c1009c18edaf",
+    "bounds_px": [
+      104,
+      156,
+      312,
+      468
+    ],
+    "depth_type": "relative_inverse",
+    "iqr": 0.41429170966148376,
+    "median": 0.29209402203559875,
+    "sampled": 16384,
+    "valid": 16384,
+    "warnings": [
+      "possible_mixed_depths"
+    ]
+  }
+}

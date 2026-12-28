@@ -1,0 +1,213 @@
+mod analysis;
+use analysis::{Engine, Reply};
+use ort::session::RunOptions;
+use rmcp::{RoleServer, service::RequestContext};
+use std::{path::PathBuf, time::Duration};
+use tokio::sync::Mutex;
+mod depth;
+mod photo;
+mod regions;
+
+use rmcp::{
+    ServerHandler, ServiceExt,
+    handler::server::wrapper::Parameters,
+    model::{CallToolResult, Implementation, ServerCapabilities, ServerInfo},
+    schemars, tool, tool_handler, tool_router,
+    transport::stdio,
+};
+use serde_json::json;
+use std::{collections::HashMap, env, path::Path, sync::Arc};
+
+const USAGE: &str =
+    "spacesift --version | spacesift serve [--model <onnx>] [--image <id> <local-file>]...";
+const MAX_FILES: usize = 4;
+
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct Analyze {
+    /// A case-sensitive ID assigned by the host for this session, never a path or URL.
+    image_id: String,
+    /// Include a grayscale depth thumbnail. Brighter pixels are closer.
+    #[serde(default)]
+    preview: bool,
+}
+
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct Inspect {
+    analysis_id: String,
+    #[serde(rename = "box")]
+    area: [f64; 4],
+}
+
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct Compare {
+    analysis_id: String,
+    a: [f64; 4],
+    b: [f64; 4],
+}
+
+struct SpaceSift {
+    photos: HashMap<String, Result<Arc<photo::Photo>, &'static str>>,
+    engine: Arc<Mutex<Engine>>,
+}
+
+impl SpaceSift {
+    fn start(mut args: impl Iterator<Item = String>) -> Result<Self, &'static str> {
+        let mut model = None;
+        let mut photos = HashMap::new();
+        while let Some(flag) = args.next() {
+            if flag == "--model" && model.is_none() {
+                model = Some(PathBuf::from(args.next().ok_or(USAGE)?));
+                continue;
+            }
+            if flag != "--image" {
+                return Err(USAGE);
+            }
+            let id = args.next().ok_or(USAGE)?;
+            let path = args.next().ok_or(USAGE)?;
+            if !(1..=64).contains(&id.len())
+                || !id
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+            {
+                return Err("Invalid image ID");
+            }
+            if photos.contains_key(&id) {
+                return Err("Duplicate image ID");
+            }
+            if photos.len() == MAX_FILES {
+                return Err("At most four images per session");
+            }
+            photos.insert(id, photo::Photo::load(Path::new(&path)).map(Arc::new));
+        }
+        Ok(Self {
+            photos,
+            engine: Arc::new(Mutex::new(Engine::new(model))),
+        })
+    }
+}
+
+fn failed(code: &str) -> CallToolResult {
+    CallToolResult::structured_error(json!({"error":code}))
+}
+
+// A dropped MCP request must also stop a running native inference.
+struct Cancel(Arc<RunOptions>);
+impl Drop for Cancel {
+    fn drop(&mut self) {
+        let _ = self.0.terminate();
+    }
+}
+
+#[tool_router]
+impl SpaceSift {
+    #[tool(
+        description = "Analyze a granted image ID, returning oriented RGB dimensions and relative inverse depth if a model is configured. Optionally include a preview. Never infer millimetres.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            open_world_hint = false
+        )
+    )]
+    async fn analyze_image(
+        &self,
+        Parameters(args): Parameters<Analyze>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, rmcp::ErrorData> {
+        let photo = match self.photos.get(&args.image_id) {
+            Some(Ok(photo)) => Arc::clone(photo),
+            Some(Err(code)) => return Ok(failed(code)),
+            None => return Ok(failed("image_not_granted")),
+        };
+        let Ok(mut engine) = self.engine.clone().try_lock_owned() else {
+            return Ok(failed("decoder_busy"));
+        };
+        let Ok(options) = RunOptions::new() else {
+            return Ok(failed("runtime_unavailable"));
+        };
+        let cancel = Cancel(Arc::new(options));
+        let run = cancel.0.clone();
+        let task = tokio::task::spawn_blocking(move || {
+            engine.analyze(&photo, args.image_id, args.preview, &run)
+        });
+        let reply = tokio::select! {
+            _=ctx.ct.cancelled()=> Err("cancelled"),
+            _=tokio::time::sleep(Duration::from_secs(60))=>Err("analysis_timeout"),
+            result=task=>result.unwrap_or(Err("analysis_failed")),
+        };
+        Ok(reply.unwrap_or_else(failed))
+    }
+
+    #[tool(
+        description = "Inspect a region using its analysis_id and box [left,top,right,bottom] in oriented image fractions 0..1. Returns RGB crop, relative inverse depth median and warnings.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            open_world_hint = false
+        )
+    )]
+    async fn inspect_region(
+        &self,
+        Parameters(args): Parameters<Inspect>,
+    ) -> Result<CallToolResult, rmcp::ErrorData> {
+        let Ok(engine) = self.engine.clone().try_lock_owned() else {
+            return Ok(failed("decoder_busy"));
+        };
+        let reply = tokio::task::spawn_blocking(move || -> Reply {
+            engine.find(&args.analysis_id)?.inspect(args.area)
+        })
+        .await
+        .unwrap_or(Err("crop_failed"));
+        Ok(reply.unwrap_or_else(failed))
+    }
+
+    #[tool(
+        description = "Compare two boxes a,b [left,top,right,bottom], normalized 0..1 in the same oriented image. Reports which is closer to the camera, or unknown.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            open_world_hint = false
+        )
+    )]
+    async fn compare_regions(
+        &self,
+        Parameters(args): Parameters<Compare>,
+    ) -> Result<CallToolResult, rmcp::ErrorData> {
+        let Ok(engine) = self.engine.try_lock() else {
+            return Ok(failed("decoder_busy"));
+        };
+        Ok(engine
+            .find(&args.analysis_id)
+            .and_then(|entry| entry.compare(args.a, args.b))
+            .unwrap_or_else(failed))
+    }
+}
+
+#[tool_handler]
+impl ServerHandler for SpaceSift {
+    fn get_info(&self) -> ServerInfo {
+        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new("spacesift", env!("CARGO_PKG_VERSION")))
+    }
+}
+
+#[tokio::main(flavor = "current_thread")]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut args = env::args().skip(1);
+    match args.next().as_deref() {
+        Some("--version") if args.next().is_none() => {
+            println!("spacesift {}", env!("CARGO_PKG_VERSION"))
+        }
+        Some("serve") => {
+            SpaceSift::start(args)?
+                .serve(stdio())
+                .await?
+                .waiting()
+                .await?;
+        }
+        _ => return Err(USAGE.into()),
+    }
+    Ok(())
+}
