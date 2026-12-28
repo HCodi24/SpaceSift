@@ -1,0 +1,11 @@
+{
+  "code": "pair-15597-base",
+  "config": "gpt-6.2-sol-medium-new-space-pairs",
+  "firstError": "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      0,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      1,\n      \"plane\",\n      \"label\"\n    ],",
+  "status": "build_error",
+  "error": "Đo được 640 × 732.981 × 1102.9 mm, cần 640 × 730 × 1103 mm.",
+  "calls": 0,
+  "repairs": 1,
+  "reviews": 0,
+  "seconds": 190.9
+}

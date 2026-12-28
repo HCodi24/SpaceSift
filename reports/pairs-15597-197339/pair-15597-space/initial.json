@@ -1,0 +1,36 @@
+{
+  "usage": {
+    "input_tokens": 58598,
+    "cached_input_tokens": 43343,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9905,
+    "reasoning_output_tokens": 2820
+  },
+  "calls": [
+    {
+      "server": "spacesift",
+      "tool": "analyze_image",
+      "args": {
+        "image_id": "photo",
+        "preview": false
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"29f16969-d76c-4bdd-a2c7-88be3fb45fea\",\"cached\":false,\"color\":\"RGB8\",\"depth_status\":\"ready\",\"depth_type\":\"relative_inverse\",\"edges_2d\":{\"band_width_pct\":[53,63,90,87,87,93,97,100],\"edge_box_pct\":[15,14,83,86],\"horizontal_y_pct\":[19,40,61,68,77],\"vertical_x_pct\":[15,45,51,65,80]},\"format\":\"image/jpeg\",\"height\":624,\"image_id\":\"photo\",\"model\":\"depth-anything-v2-small-quantized\",\"revision\":\"4472b7362082ad9968fee890ca0f1e5aca36b93d\",\"transform\":{\"input_wh\":[518,700],\"padding_ltrb\":[0,0,0,0],\"scale_xy\":[1.126086956521739,1.1217948717948718]},\"warnings\":[\"Relative to this image only. Higher and brighter means closer. Not metric.\"],\"width\":460}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "29f16969-d76c-4bdd-a2c7-88be3fb45fea",
+        "box": [
+          0.19,
+          0.5,
+          0.739,
+          0.667
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"29f16969-d76c-4bdd-a2c7-88be3fb45fea\",\"bounds_px\":[87,312,340,417],\"depth_type\":\"relative_inverse\",\"iqr\":0.21158114075660706,\"median\":0.5409328937530518,\"sampled\":13440,\"valid\":13440,\"warnings\":[\"possible_mixed_depths\"]}"
+    }
+  ]
+}

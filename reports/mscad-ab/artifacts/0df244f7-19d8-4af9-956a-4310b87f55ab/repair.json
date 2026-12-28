@@ -1,0 +1,188 @@
+{
+  "usage": {
+    "input_tokens": 135528,
+    "cached_input_tokens": 121318,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9945,
+    "reasoning_output_tokens": 1925
+  },
+  "calls": [
+    {
+      "server": "spacesift",
+      "tool": "analyze_image",
+      "args": {
+        "image_id": "photo"
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"cached\":false,\"color\":\"RGB8\",\"depth_status\":\"ready\",\"depth_type\":\"relative_inverse\",\"format\":\"image/jpeg\",\"height\":624,\"image_id\":\"photo\",\"model\":\"depth-anything-v2-small-quantized\",\"revision\":\"4472b7362082ad9968fee890ca0f1e5aca36b93d\",\"transform\":{\"input_wh\":[350,518],\"padding_ltrb\":[0,0,0,0],\"scale_xy\":[0.8413461538461539,0.8301282051282052]},\"warnings\":[\"Relative to this image only. Higher and brighter means closer. Not metric.\"],\"width\":416}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "a": [
+          0.399,
+          0.491,
+          0.482,
+          0.502
+        ],
+        "b": [
+          0.407,
+          0.448,
+          0.455,
+          0.464
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[165,306,201,314],\"iqr\":0.05685138702392578,\"median\":0.7536958456039429,\"sampled\":288,\"valid\":288,\"warnings\":[]},\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"b\":{\"bounds_px\":[169,279,190,290],\"iqr\":0.32051509618759155,\"median\":0.499409943819046,\"sampled\":231,\"valid\":231,\"warnings\":[\"possible_mixed_depths\"]},\"closer\":\"unknown\",\"reason\":\"mixed_depths\",\"summary\":\"The depth order cannot be determined reliably.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "a": [
+          0.18,
+          0.875,
+          0.245,
+          0.906
+        ],
+        "b": [
+          0.746,
+          0.821,
+          0.758,
+          0.843
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[74,546,102,566],\"iqr\":0.00587993860244751,\"median\":0.702019453048706,\"sampled\":560,\"valid\":560,\"warnings\":[]},\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"b\":{\"bounds_px\":[310,512,316,527],\"iqr\":0.04363173246383667,\"median\":0.43598294258117676,\"sampled\":90,\"valid\":90,\"warnings\":[]},\"closer\":\"a\",\"reason\":\"median_inverse_depth\",\"summary\":\"Region A appears closer to the camera than B.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "a": [
+          0.4,
+          0.28,
+          0.54,
+          0.291
+        ],
+        "b": [
+          0.4,
+          0.34,
+          0.54,
+          0.361
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[166,174,225,182],\"iqr\":0.011133551597595215,\"median\":0.673048734664917,\"sampled\":472,\"valid\":472,\"warnings\":[]},\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"b\":{\"bounds_px\":[166,212,225,226],\"iqr\":0.01145637035369873,\"median\":0.5571269392967224,\"sampled\":826,\"valid\":826,\"warnings\":[]},\"closer\":\"a\",\"reason\":\"median_inverse_depth\",\"summary\":\"Region A appears closer to the camera than B.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.17,
+          0.045,
+          0.81,
+          0.155
+        ]
+      },
+      "status": "failed",
+      "result": "{\"error\":\"decoder_busy\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.098,
+          0.266,
+          0.847,
+          0.489
+        ]
+      },
+      "status": "failed",
+      "result": "{\"error\":\"decoder_busy\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.15,
+          0.846,
+          0.79,
+          0.945
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"bounds_px\":[62,527,329,590],\"depth_type\":\"relative_inverse\",\"iqr\":0.06280314922332764,\"median\":0.7279379963874817,\"sampled\":8064,\"valid\":8064,\"warnings\":[]}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.098,
+          0.266,
+          0.847,
+          0.489
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"bounds_px\":[40,165,353,306],\"depth_type\":\"relative_inverse\",\"iqr\":0.11588937044143677,\"median\":0.5652762055397034,\"sampled\":16384,\"valid\":16384,\"warnings\":[]}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.17,
+          0.045,
+          0.81,
+          0.155
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"bounds_px\":[70,28,337,97],\"depth_type\":\"relative_inverse\",\"iqr\":0.4997161030769348,\"median\":0.6035524606704712,\"sampled\":8832,\"valid\":8832,\"warnings\":[\"possible_mixed_depths\"]}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.148,
+          0.506,
+          0.754,
+          0.863
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"bounds_px\":[61,315,314,539],\"depth_type\":\"relative_inverse\",\"iqr\":0.22665369510650635,\"median\":0.6556094884872437,\"sampled\":16384,\"valid\":16384,\"warnings\":[\"possible_mixed_depths\"]}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "3b65a5aa-73da-46e9-a42d-24836ddb3690",
+        "box": [
+          0.731,
+          0.266,
+          0.862,
+          0.504
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"3b65a5aa-73da-46e9-a42d-24836ddb3690\",\"bounds_px\":[304,165,359,315],\"depth_type\":\"relative_inverse\",\"iqr\":0.40753960609436035,\"median\":0.6103026270866394,\"sampled\":7040,\"valid\":7040,\"warnings\":[\"possible_mixed_depths\"]}"
+    }
+  ]
+}

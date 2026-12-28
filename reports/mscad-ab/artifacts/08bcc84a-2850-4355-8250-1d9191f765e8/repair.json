@@ -1,0 +1,107 @@
+{
+  "usage": {
+    "input_tokens": 89616,
+    "cached_input_tokens": 87481,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4247,
+    "reasoning_output_tokens": 905
+  },
+  "calls": [
+    {
+      "server": "spacesift",
+      "tool": "analyze_image",
+      "args": {
+        "image_id": "photo"
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"c26df385-574f-4677-9461-06daeb37729a\",\"cached\":false,\"color\":\"RGB8\",\"depth_status\":\"ready\",\"depth_type\":\"relative_inverse\",\"format\":\"image/jpeg\",\"height\":624,\"image_id\":\"photo\",\"model\":\"depth-anything-v2-small-quantized\",\"revision\":\"4472b7362082ad9968fee890ca0f1e5aca36b93d\",\"transform\":{\"input_wh\":[364,518],\"padding_ltrb\":[0,0,0,0],\"scale_xy\":[0.8425925925925926,0.8301282051282052]},\"warnings\":[\"Relative to this image only. Higher and brighter means closer. Not metric.\"],\"width\":432}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "c26df385-574f-4677-9461-06daeb37729a",
+        "a": [
+          0.455,
+          0.77,
+          0.464,
+          0.794
+        ],
+        "b": [
+          0.264,
+          0.716,
+          0.274,
+          0.732
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[196,480,201,496],\"iqr\":0.008764088153839111,\"median\":0.8405054807662964,\"sampled\":80,\"valid\":80,\"warnings\":[]},\"analysis_id\":\"c26df385-574f-4677-9461-06daeb37729a\",\"b\":{\"bounds_px\":[114,446,119,457],\"iqr\":0.012686163187026978,\"median\":0.4499998390674591,\"sampled\":55,\"valid\":55,\"warnings\":[]},\"closer\":\"a\",\"reason\":\"median_inverse_depth\",\"summary\":\"Region A appears closer to the camera than B.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "c26df385-574f-4677-9461-06daeb37729a",
+        "a": [
+          0.851,
+          0.691,
+          0.861,
+          0.713
+        ],
+        "b": [
+          0.543,
+          0.671,
+          0.552,
+          0.684
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[367,431,372,445],\"iqr\":0.007248103618621826,\"median\":0.5590245723724365,\"sampled\":70,\"valid\":70,\"warnings\":[]},\"analysis_id\":\"c26df385-574f-4677-9461-06daeb37729a\",\"b\":{\"bounds_px\":[234,418,239,427],\"iqr\":0.029793232679367065,\"median\":0.38945844769477844,\"sampled\":45,\"valid\":45,\"warnings\":[]},\"closer\":\"a\",\"reason\":\"median_inverse_depth\",\"summary\":\"Region A appears closer to the camera than B.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "c26df385-574f-4677-9461-06daeb37729a",
+        "box": [
+          0.203,
+          0.558,
+          0.908,
+          0.818
+        ]
+      },
+      "status": "failed",
+      "result": "{\"error\":\"decoder_busy\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "c26df385-574f-4677-9461-06daeb37729a",
+        "box": [
+          0.102,
+          0.088,
+          0.641,
+          0.435
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"c26df385-574f-4677-9461-06daeb37729a\",\"bounds_px\":[44,54,277,272],\"depth_type\":\"relative_inverse\",\"iqr\":0.43308383226394653,\"median\":0.06696528196334839,\"sampled\":16384,\"valid\":16384,\"warnings\":[\"possible_mixed_depths\"]}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "c26df385-574f-4677-9461-06daeb37729a",
+        "box": [
+          0.203,
+          0.558,
+          0.908,
+          0.818
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"c26df385-574f-4677-9461-06daeb37729a\",\"bounds_px\":[87,348,393,511],\"depth_type\":\"relative_inverse\",\"iqr\":0.2809213101863861,\"median\":0.40385153889656067,\"sampled\":16384,\"valid\":16384,\"warnings\":[\"possible_mixed_depths\"]}"
+    }
+  ]
+}

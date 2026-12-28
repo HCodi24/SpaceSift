@@ -1,0 +1,17 @@
+{
+  "code": "pair-197339-space",
+  "config": "gpt-6.2-sol-medium-new-space-pairs",
+  "firstError": "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      0,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      1,\n      \"plane\",\n      \"label\"\n    ],",
+  "corrected": true,
+  "status": "built",
+  "parts": 44,
+  "size": [
+    1100,
+    600,
+    1084.38
+  ],
+  "calls": 4,
+  "repairs": 1,
+  "reviews": 1,
+  "seconds": 387.9
+}

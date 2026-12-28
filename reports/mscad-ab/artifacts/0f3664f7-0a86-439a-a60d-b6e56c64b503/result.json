@@ -1,0 +1,16 @@
+{
+  "code": "0f3664f7-0a86-439a-a60d-b6e56c64b503",
+  "config": "gpt-6.2-sol-medium-cli0167-mscad0149-v1",
+  "firstError": "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      0,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      1,\n      \"plane\",\n      \"label\"\n    ],",
+  "status": "built",
+  "parts": 7,
+  "size": [
+    350,
+    350,
+    1500
+  ],
+  "calls": 24,
+  "repairs": 1,
+  "reviews": 1,
+  "seconds": 207.9
+}

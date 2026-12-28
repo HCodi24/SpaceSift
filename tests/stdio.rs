@@ -4,6 +4,58 @@ use serde_json::{Value, json};
 use std::{fs, path::Path, process::Command};
 use support::Client;
 const EXE: &str = env!("CARGO_BIN_EXE_spacesift");
+
+#[test]
+#[ignore = "requires local model and saved 203842 renders"]
+fn shelf_review_and_queue() {
+    for id in [
+        "0c263fe0-91f5-4085-99e6-5bb6bce0fbe6",
+        "24b7fab7-6a65-4757-a7cc-990c8b50bb9d",
+    ] {
+        let mut cmd = Command::new(EXE);
+        cmd.args([
+            "serve",
+            "--review",
+            &format!("reports/mscad-ab/artifacts/{id}/final.png"),
+        ]);
+        let mut client = Client::configured(
+            cmd,
+            Some(Path::new("models/model.onnx")),
+            &[("original", Path::new("eval/images/203842.jpg"))],
+        );
+        let data = client.analyze("original");
+        println!("{id} {}", data["edges_2d"]);
+        assert!(
+            data["edges_2d"]["review_2d"]["front"]["aspect_delta_pct"].is_number(),
+            "{data}"
+        );
+        assert_eq!(client.analyze("render")["error"], "image_not_granted");
+        let a = json!([0.2, 0.2, 0.3, 0.3]);
+        let b = json!([0.6, 0.6, 0.7, 0.7]);
+        let pair = client.call(
+            "compare_regions",
+            json!({"analysis_id":data["analysis_id"],"a":a,"b":b,"extra":[[b,a]]}),
+        );
+        assert_eq!(
+            pair["structuredContent"]["pairs"].as_array().unwrap().len(),
+            2
+        );
+        for n in 10..14 {
+            client.send(json!({"jsonrpc":"2.0","id":n,"method":"tools/call","params":{"name":"inspect_region","arguments":{"analysis_id":data["analysis_id"],"box":a}}}));
+        }
+        for _ in 10..14 {
+            let line = client
+                .lines
+                .recv_timeout(std::time::Duration::from_secs(10))
+                .unwrap();
+            let reply: Value = serde_json::from_str(&line).unwrap();
+            assert_eq!(
+                reply["result"]["structuredContent"]["analysis_id"],
+                data["analysis_id"]
+            );
+        }
+    }
+}
 impl Client {
     fn start(files: &[(&str, &Path)]) -> Self {
         Self::launch(Path::new(EXE), None, files)

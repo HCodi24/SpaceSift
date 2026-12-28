@@ -1,0 +1,15 @@
+{
+  "stats": [
+    {
+      "seatThickness": 19,
+      "volume": 3680451.9999999995,
+      "measured": "16 Part · 510 × 452.275 × 953.071 mm · Σ 10.015.487 mm³"
+    },
+    {
+      "seatThickness": 25,
+      "volume": 4842700,
+      "measured": "16 Part · 510 × 452.275 × 953.071 mm · Σ 11.177.735 mm³"
+    }
+  ],
+  "undo": true
+}

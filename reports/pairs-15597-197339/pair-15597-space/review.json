@@ -1,0 +1,35 @@
+{
+  "usage": {
+    "input_tokens": 116144,
+    "cached_input_tokens": 95891,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9882,
+    "reasoning_output_tokens": 1841
+  },
+  "calls": [
+    {
+      "server": "spacesift",
+      "tool": "analyze_image",
+      "args": {
+        "image_id": "photo"
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"8377410d-547a-427e-8066-7554f092bdcc\",\"cached\":false,\"color\":\"RGB8\",\"depth_status\":\"ready\",\"depth_type\":\"relative_inverse\",\"edges_2d\":{\"band_width_pct\":[53,63,90,87,87,93,97,100],\"edge_box_pct\":[15,14,83,86],\"horizontal_y_pct\":[19,40,61,68,77],\"review_2d\":{\"front\":{\"aspect_delta_pct\":0,\"mean_edge_gap_pct\":7.9,\"worst_band_1_to_8\":1},\"front_oblique\":{\"aspect_delta_pct\":-1,\"mean_edge_gap_pct\":7.1,\"worst_band_1_to_8\":8},\"rear_oblique\":{\"aspect_delta_pct\":20,\"mean_edge_gap_pct\":22.6,\"worst_band_1_to_8\":1},\"right\":{\"aspect_delta_pct\":6,\"mean_edge_gap_pct\":8.9,\"worst_band_1_to_8\":2}},\"vertical_x_pct\":[15,45,51,65,80]},\"format\":\"image/jpeg\",\"height\":624,\"image_id\":\"photo\",\"model\":\"depth-anything-v2-small-quantized\",\"revision\":\"4472b7362082ad9968fee890ca0f1e5aca36b93d\",\"transform\":{\"input_wh\":[518,700],\"padding_ltrb\":[0,0,0,0],\"scale_xy\":[1.126086956521739,1.1217948717948718]},\"warnings\":[\"Relative to this image only. Higher and brighter means closer. Not metric.\"],\"width\":460}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "8377410d-547a-427e-8066-7554f092bdcc",
+        "box": [
+          0.24,
+          0.49,
+          0.74,
+          0.66
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"8377410d-547a-427e-8066-7554f092bdcc\",\"bounds_px\":[110,305,341,412],\"depth_type\":\"relative_inverse\",\"iqr\":0.22321903705596924,\"median\":0.5132018327713013,\"sampled\":13696,\"valid\":13696,\"warnings\":[\"possible_mixed_depths\"]}"
+    }
+  ]
+}

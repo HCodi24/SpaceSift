@@ -1,0 +1,20 @@
+{
+  "usage": {
+    "input_tokens": 59952,
+    "cached_input_tokens": 43114,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5900,
+    "reasoning_output_tokens": 727
+  },
+  "calls": [
+    {
+      "server": "spacesift",
+      "tool": "analyze_image",
+      "args": {
+        "image_id": "photo"
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"32ca182f-a016-4bfd-9327-68badb0f9334\",\"cached\":false,\"color\":\"RGB8\",\"depth_status\":\"ready\",\"depth_type\":\"relative_inverse\",\"edges_2d\":{\"band_width_pct\":[37,94,100,100,99,97,37,6],\"edge_box_pct\":[13,10,86,91],\"horizontal_y_pct\":[27,32,36,41,45],\"review_2d\":{\"front\":{\"aspect_delta_pct\":21,\"mean_edge_gap_pct\":10.3,\"worst_band_1_to_8\":8},\"front_oblique\":{\"aspect_delta_pct\":0,\"mean_edge_gap_pct\":2.8,\"worst_band_1_to_8\":2},\"rear_oblique\":{\"aspect_delta_pct\":5,\"mean_edge_gap_pct\":3.6,\"worst_band_1_to_8\":1},\"right\":{\"aspect_delta_pct\":-31,\"mean_edge_gap_pct\":10.9,\"worst_band_1_to_8\":8}},\"vertical_x_pct\":[17,58,62,81,85]},\"format\":\"image/jpeg\",\"height\":601,\"image_id\":\"photo\",\"model\":\"depth-anything-v2-small-quantized\",\"revision\":\"4472b7362082ad9968fee890ca0f1e5aca36b93d\",\"transform\":{\"input_wh\":[518,518],\"padding_ltrb\":[0,0,0,0],\"scale_xy\":[0.8633333333333333,0.8618968386023295]},\"warnings\":[\"Relative to this image only. Higher and brighter means closer. Not metric.\"],\"width\":600}"
+    }
+  ]
+}

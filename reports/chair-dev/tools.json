@@ -1,0 +1,120 @@
+[
+  {
+    "name": "analyze_image",
+    "args": {
+      "image_id": "chair",
+      "preview": true
+    },
+    "result": {
+      "analysis_id": "09803f7c-a3dd-4e90-a054-0d268fc863b6",
+      "cached": false,
+      "color": "RGB8",
+      "depth_status": "ready",
+      "depth_type": "relative_inverse",
+      "format": "image/jpeg",
+      "height": 624,
+      "image_id": "chair",
+      "model": "depth-anything-v2-small-quantized",
+      "revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+      "transform": {
+        "input_wh": [
+          350,
+          518
+        ],
+        "padding_ltrb": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scale_xy": [
+          0.8413461538461539,
+          0.8301282051282052
+        ]
+      },
+      "warnings": [
+        "Relative to this image only. Higher and brighter means closer. Not metric."
+      ],
+      "width": 416
+    }
+  },
+  {
+    "name": "compare_regions",
+    "args": {
+      "analysis_id": "09803f7c-a3dd-4e90-a054-0d268fc863b6",
+      "a": [
+        0.388,
+        0.766,
+        0.419,
+        0.812
+      ],
+      "b": [
+        0.256,
+        0.732,
+        0.277,
+        0.766
+      ]
+    },
+    "result": {
+      "a": {
+        "bounds_px": [
+          161,
+          477,
+          175,
+          507
+        ],
+        "iqr": 0.01478123664855957,
+        "median": 0.7288011312484741,
+        "sampled": 420,
+        "valid": 420,
+        "warnings": []
+      },
+      "analysis_id": "09803f7c-a3dd-4e90-a054-0d268fc863b6",
+      "b": {
+        "bounds_px": [
+          106,
+          456,
+          116,
+          478
+        ],
+        "iqr": 0.004381537437438965,
+        "median": 0.38370072841644287,
+        "sampled": 220,
+        "valid": 220,
+        "warnings": []
+      },
+      "closer": "a",
+      "reason": "median_inverse_depth",
+      "summary": "Region A appears closer to the camera than B."
+    }
+  },
+  {
+    "name": "inspect_region",
+    "args": {
+      "analysis_id": "09803f7c-a3dd-4e90-a054-0d268fc863b6",
+      "box": [
+        0.13,
+        0.085,
+        0.63,
+        0.52
+      ]
+    },
+    "result": {
+      "analysis_id": "09803f7c-a3dd-4e90-a054-0d268fc863b6",
+      "bounds_px": [
+        54,
+        53,
+        263,
+        325
+      ],
+      "depth_type": "relative_inverse",
+      "iqr": 0.29226920008659363,
+      "median": 0.12214577198028564,
+      "sampled": 16384,
+      "valid": 16384,
+      "warnings": [
+        "possible_mixed_depths"
+      ]
+    }
+  }
+]

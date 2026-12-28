@@ -1,0 +1,2141 @@
+{
+  "op": "program",
+  "sketches": [
+    {
+      "key": "lowerLeft",
+      "name": "Mắt cáo ô dưới trái",
+      "plane": {
+        "label": "Mặt bên trái ô dưới",
+        "origin": [
+          6,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            30,
+            338
+          ],
+          "b": [
+            270,
+            640
+          ]
+        },
+        {
+          "kind": "rect",
+          "a": [
+            46,
+            354
+          ],
+          "b": [
+            78,
+            393
+          ],
+          "grid": [
+            5,
+            5,
+            43,
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lowerRight",
+      "name": "Mắt cáo ô dưới phải",
+      "plane": {
+        "label": "Mặt bên phải ô dưới",
+        "origin": [
+          458,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            30,
+            338
+          ],
+          "b": [
+            270,
+            640
+          ]
+        },
+        {
+          "kind": "rect",
+          "a": [
+            46,
+            354
+          ],
+          "b": [
+            78,
+            393
+          ],
+          "grid": [
+            5,
+            5,
+            43,
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "key": "upperLeft",
+      "name": "Lan can mắt chéo trái",
+      "plane": {
+        "label": "Mặt bên trái ô trên",
+        "origin": [
+          8,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            20,
+            978
+          ],
+          "b": [
+            270,
+            1065
+          ]
+        },
+        {
+          "kind": "polygon",
+          "sides": 4,
+          "a": [
+            42,
+            1004
+          ],
+          "b": [
+            42,
+            1020
+          ],
+          "grid": [
+            6,
+            2,
+            40,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "key": "upperRight",
+      "name": "Lan can mắt chéo phải",
+      "plane": {
+        "label": "Mặt bên phải ô trên",
+        "origin": [
+          458,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            20,
+            978
+          ],
+          "b": [
+            270,
+            1065
+          ]
+        },
+        {
+          "kind": "polygon",
+          "sides": 4,
+          "a": [
+            42,
+            1004
+          ],
+          "b": [
+            42,
+            1020
+          ],
+          "grid": [
+            6,
+            2,
+            40,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sideTrim",
+      "name": "Khung nổi trên vách phải",
+      "plane": {
+        "label": "Mặt ngoài vách phải ô giữa",
+        "origin": [
+          480,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            77,
+            704
+          ],
+          "b": [
+            222,
+            912
+          ]
+        },
+        {
+          "kind": "rect",
+          "a": [
+            82,
+            709
+          ],
+          "b": [
+            217,
+            907
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bracketLeft",
+      "name": "Ke bậc góc trái",
+      "plane": {
+        "label": "Mặt trước ke trái",
+        "origin": [
+          0,
+          22,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "line",
+          "a": [
+            30,
+            640
+          ],
+          "b": [
+            102,
+            640
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            102,
+            640
+          ],
+          "b": [
+            102,
+            629
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            102,
+            629
+          ],
+          "b": [
+            78,
+            629
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            78,
+            629
+          ],
+          "b": [
+            78,
+            609
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            78,
+            609
+          ],
+          "b": [
+            56,
+            609
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            56,
+            609
+          ],
+          "b": [
+            56,
+            584
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            56,
+            584
+          ],
+          "b": [
+            30,
+            584
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            30,
+            584
+          ],
+          "b": [
+            30,
+            640
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bracketRight",
+      "name": "Ke bậc góc phải",
+      "plane": {
+        "label": "Mặt trước ke phải",
+        "origin": [
+          0,
+          22,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "line",
+          "a": [
+            450,
+            640
+          ],
+          "b": [
+            378,
+            640
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            378,
+            640
+          ],
+          "b": [
+            378,
+            629
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            378,
+            629
+          ],
+          "b": [
+            402,
+            629
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            402,
+            629
+          ],
+          "b": [
+            402,
+            609
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            402,
+            609
+          ],
+          "b": [
+            424,
+            609
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            424,
+            609
+          ],
+          "b": [
+            424,
+            584
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            424,
+            584
+          ],
+          "b": [
+            450,
+            584
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            450,
+            584
+          ],
+          "b": [
+            450,
+            640
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof0",
+      "name": "Mép dưới mái",
+      "plane": {
+        "label": "Mái ở cao độ 1280 mm",
+        "origin": [
+          0,
+          0,
+          1280
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            -40,
+            -34
+          ],
+          "b": [
+            520,
+            334
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof1",
+      "name": "Mép trên viền mái",
+      "plane": {
+        "label": "Mái ở cao độ 1282 mm",
+        "origin": [
+          0,
+          0,
+          1282
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            -27,
+            -26
+          ],
+          "b": [
+            507,
+            326
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof2",
+      "name": "Tiết diện mái 2",
+      "plane": {
+        "label": "Mái ở cao độ 1286 mm",
+        "origin": [
+          0,
+          0,
+          1286
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            -9,
+            -15
+          ],
+          "b": [
+            489,
+            315
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof3",
+      "name": "Tiết diện mái 3",
+      "plane": {
+        "label": "Mái ở cao độ 1292 mm",
+        "origin": [
+          0,
+          0,
+          1292
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            17,
+            2
+          ],
+          "b": [
+            463,
+            298
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof4",
+      "name": "Tiết diện mái 4",
+      "plane": {
+        "label": "Mái ở cao độ 1301 mm",
+        "origin": [
+          0,
+          0,
+          1301
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            44,
+            21
+          ],
+          "b": [
+            436,
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof5",
+      "name": "Tiết diện mái 5",
+      "plane": {
+        "label": "Mái ở cao độ 1314 mm",
+        "origin": [
+          0,
+          0,
+          1314
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            73,
+            40
+          ],
+          "b": [
+            407,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof6",
+      "name": "Tiết diện mái 6",
+      "plane": {
+        "label": "Mái ở cao độ 1332 mm",
+        "origin": [
+          0,
+          0,
+          1332
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            101,
+            59
+          ],
+          "b": [
+            379,
+            241
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof7",
+      "name": "Tiết diện mái 7",
+      "plane": {
+        "label": "Mái ở cao độ 1352 mm",
+        "origin": [
+          0,
+          0,
+          1352
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            126,
+            75
+          ],
+          "b": [
+            354,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof8",
+      "name": "Tiết diện mái 8",
+      "plane": {
+        "label": "Mái ở cao độ 1374 mm",
+        "origin": [
+          0,
+          0,
+          1374
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            147,
+            89
+          ],
+          "b": [
+            333,
+            211
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof9",
+      "name": "Tiết diện mái 9",
+      "plane": {
+        "label": "Mái ở cao độ 1398 mm",
+        "origin": [
+          0,
+          0,
+          1398
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            165,
+            100
+          ],
+          "b": [
+            315,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof10",
+      "name": "Tiết diện mái 10",
+      "plane": {
+        "label": "Mái ở cao độ 1423 mm",
+        "origin": [
+          0,
+          0,
+          1423
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            180,
+            110
+          ],
+          "b": [
+            300,
+            190
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof11",
+      "name": "Tiết diện mái 11",
+      "plane": {
+        "label": "Mái ở cao độ 1451 mm",
+        "origin": [
+          0,
+          0,
+          1451
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            193,
+            118
+          ],
+          "b": [
+            287,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roof12",
+      "name": "Đỉnh mái",
+      "plane": {
+        "label": "Mái ở cao độ 1480 mm",
+        "origin": [
+          0,
+          0,
+          1480
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "rect",
+          "a": [
+            203,
+            124
+          ],
+          "b": [
+            277,
+            176
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hookFrontLeft",
+      "name": "Đầu mái cong trước trái",
+      "plane": {
+        "label": "Góc mái trước trái",
+        "origin": [
+          0,
+          -20,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "line",
+          "a": [
+            -15,
+            1280
+          ],
+          "b": [
+            -33,
+            1280
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -33,
+            1280
+          ],
+          "b": [
+            -39,
+            1285
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -39,
+            1285
+          ],
+          "b": [
+            -40,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -40,
+            1292
+          ],
+          "b": [
+            -37,
+            1297
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -37,
+            1297
+          ],
+          "b": [
+            -34,
+            1298
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -34,
+            1298
+          ],
+          "b": [
+            -37,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -37,
+            1292
+          ],
+          "b": [
+            -35,
+            1287
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -35,
+            1287
+          ],
+          "b": [
+            -30,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -30,
+            1284
+          ],
+          "b": [
+            -15,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -15,
+            1284
+          ],
+          "b": [
+            -15,
+            1280
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hookFrontRight",
+      "name": "Đầu mái cong trước phải",
+      "plane": {
+        "label": "Góc mái trước phải",
+        "origin": [
+          0,
+          -20,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "line",
+          "a": [
+            495,
+            1280
+          ],
+          "b": [
+            513,
+            1280
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            513,
+            1280
+          ],
+          "b": [
+            519,
+            1285
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            519,
+            1285
+          ],
+          "b": [
+            520,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            520,
+            1292
+          ],
+          "b": [
+            517,
+            1297
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            517,
+            1297
+          ],
+          "b": [
+            514,
+            1298
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            514,
+            1298
+          ],
+          "b": [
+            517,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            517,
+            1292
+          ],
+          "b": [
+            515,
+            1287
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            515,
+            1287
+          ],
+          "b": [
+            510,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            510,
+            1284
+          ],
+          "b": [
+            495,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            495,
+            1284
+          ],
+          "b": [
+            495,
+            1280
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hookRearLeft",
+      "name": "Đầu mái cong sau trái",
+      "plane": {
+        "label": "Góc mái sau trái",
+        "origin": [
+          0,
+          325,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "line",
+          "a": [
+            -15,
+            1280
+          ],
+          "b": [
+            -33,
+            1280
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -33,
+            1280
+          ],
+          "b": [
+            -39,
+            1285
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -39,
+            1285
+          ],
+          "b": [
+            -40,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -40,
+            1292
+          ],
+          "b": [
+            -37,
+            1297
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -37,
+            1297
+          ],
+          "b": [
+            -34,
+            1298
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -34,
+            1298
+          ],
+          "b": [
+            -37,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -37,
+            1292
+          ],
+          "b": [
+            -35,
+            1287
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -35,
+            1287
+          ],
+          "b": [
+            -30,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -30,
+            1284
+          ],
+          "b": [
+            -15,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            -15,
+            1284
+          ],
+          "b": [
+            -15,
+            1280
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hookRearRight",
+      "name": "Đầu mái cong sau phải",
+      "plane": {
+        "label": "Góc mái sau phải",
+        "origin": [
+          0,
+          325,
+          0
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "strokes": [
+        {
+          "kind": "line",
+          "a": [
+            495,
+            1280
+          ],
+          "b": [
+            513,
+            1280
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            513,
+            1280
+          ],
+          "b": [
+            519,
+            1285
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            519,
+            1285
+          ],
+          "b": [
+            520,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            520,
+            1292
+          ],
+          "b": [
+            517,
+            1297
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            517,
+            1297
+          ],
+          "b": [
+            514,
+            1298
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            514,
+            1298
+          ],
+          "b": [
+            517,
+            1292
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            517,
+            1292
+          ],
+          "b": [
+            515,
+            1287
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            515,
+            1287
+          ],
+          "b": [
+            510,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            510,
+            1284
+          ],
+          "b": [
+            495,
+            1284
+          ]
+        },
+        {
+          "kind": "line",
+          "a": [
+            495,
+            1284
+          ],
+          "b": [
+            495,
+            1280
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "Chân trước",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        0,
+        6
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 314
+      },
+      "color": "#302925"
+    },
+    {
+      "name": "Chân sau",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        270,
+        6
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 314
+      },
+      "color": "#302925"
+    },
+    {
+      "name": "Nút chân trước",
+      "repeat": 2,
+      "xyz": [
+        "=15+i*450",
+        15,
+        0
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 7,
+        "height": 6
+      },
+      "color": "#6C5537"
+    },
+    {
+      "name": "Nút chân sau",
+      "repeat": 2,
+      "xyz": [
+        "=15+i*450",
+        285,
+        0
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 7,
+        "height": 6
+      },
+      "color": "#6C5537"
+    },
+    {
+      "name": "Trụ trước ô dưới",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        0,
+        338
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 302
+      },
+      "color": "#372E28"
+    },
+    {
+      "name": "Trụ sau ô dưới",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        270,
+        338
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 302
+      },
+      "color": "#302925"
+    },
+    {
+      "name": "Trụ trước ô giữa",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        0,
+        658
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 302
+      },
+      "color": "#372E28"
+    },
+    {
+      "name": "Trụ sau ô giữa",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        270,
+        658
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 302
+      },
+      "color": "#302925"
+    },
+    {
+      "name": "Mặt kệ dưới",
+      "xyz": [
+        0,
+        0,
+        320
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 480,
+        "width": 300,
+        "height": 18
+      },
+      "color": "#332822"
+    },
+    {
+      "name": "Mặt kệ giữa",
+      "xyz": [
+        0,
+        0,
+        640
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 480,
+        "width": 300,
+        "height": 18
+      },
+      "color": "#332822"
+    },
+    {
+      "name": "Mặt kệ trên",
+      "xyz": [
+        0,
+        0,
+        960
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 480,
+        "width": 300,
+        "height": 18
+      },
+      "color": "#332822"
+    },
+    {
+      "name": "Nẹp ngang mặt trước",
+      "repeat": 3,
+      "xyz": [
+        30,
+        0,
+        "=300+i*320"
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 420,
+        "width": 12,
+        "height": 20
+      },
+      "color": "#514133"
+    },
+    {
+      "name": "Tấm hậu dưới",
+      "xyz": [
+        30,
+        280,
+        338
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 420,
+        "width": 18,
+        "height": 302
+      },
+      "color": "#642C2B"
+    },
+    {
+      "name": "Tấm hậu giữa",
+      "xyz": [
+        30,
+        280,
+        658
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 420,
+        "width": 18,
+        "height": 302
+      },
+      "color": "#642C2B"
+    },
+    {
+      "name": "Tấm hậu trên",
+      "xyz": [
+        30,
+        280,
+        978
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 420,
+        "width": 18,
+        "height": 302
+      },
+      "color": "#75312E"
+    },
+    {
+      "name": "Ô pa-nô đỏ dưới",
+      "xyz": [
+        49,
+        277,
+        355
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 382,
+        "width": 3,
+        "height": 268
+      },
+      "color": "#853531"
+    },
+    {
+      "name": "Ô pa-nô đỏ giữa",
+      "xyz": [
+        49,
+        277,
+        675
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 382,
+        "width": 3,
+        "height": 268
+      },
+      "color": "#853531"
+    },
+    {
+      "name": "Ô pa-nô đỏ trên",
+      "xyz": [
+        49,
+        277,
+        995
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 382,
+        "width": 3,
+        "height": 268
+      },
+      "color": "#913B36"
+    },
+    {
+      "name": "Vách đặc ô giữa",
+      "repeat": 2,
+      "xyz": [
+        "=i*462",
+        30,
+        658
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 18,
+        "width": 240,
+        "height": 302
+      },
+      "color": "#413A31"
+    },
+    {
+      "name": "Khung nổi vách phải",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 2,
+          "sketch": "sideTrim"
+        }
+      ],
+      "color": "#61513D"
+    },
+    {
+      "name": "Nẹp chia đôi khung vách phải",
+      "xyz": [
+        480,
+        147,
+        709
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 2,
+        "width": 6,
+        "height": 198
+      },
+      "color": "#61513D"
+    },
+    {
+      "name": "Đinh đồng hai bên khung",
+      "repeat": 2,
+      "rod": {
+        "from": [
+          480,
+          "=63+i*174",
+          808
+        ],
+        "to": [
+          484,
+          "=63+i*174",
+          808
+        ],
+        "radius": 5,
+        "radius2": 2
+      },
+      "color": "#8D7145"
+    },
+    {
+      "name": "Đinh đồng trên và dưới khung",
+      "repeat": 2,
+      "rod": {
+        "from": [
+          480,
+          150,
+          "=683+i*250"
+        ],
+        "to": [
+          484,
+          150,
+          "=683+i*250"
+        ],
+        "radius": 6,
+        "radius2": 2
+      },
+      "color": "#8D7145"
+    },
+    {
+      "name": "Đinh đồng giữa khung",
+      "rod": {
+        "from": [
+          482,
+          150,
+          808
+        ],
+        "to": [
+          486,
+          150,
+          808
+        ],
+        "radius": 3,
+        "radius2": 2
+      },
+      "color": "#9A7847"
+    },
+    {
+      "name": "Vách mắt cáo dưới trái",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 16,
+          "sketch": "lowerLeft"
+        }
+      ],
+      "color": "#372C25"
+    },
+    {
+      "name": "Vách mắt cáo dưới phải",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 16,
+          "sketch": "lowerRight"
+        }
+      ],
+      "color": "#372C25"
+    },
+    {
+      "name": "Lan can trên trái",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 14,
+          "sketch": "upperLeft"
+        }
+      ],
+      "color": "#403128"
+    },
+    {
+      "name": "Lan can trên phải",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 14,
+          "sketch": "upperRight"
+        }
+      ],
+      "color": "#403128"
+    },
+    {
+      "name": "Ke mặt trước trái",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 10,
+          "sketch": "bracketLeft"
+        }
+      ],
+      "color": "#3D3027"
+    },
+    {
+      "name": "Ke mặt trước phải",
+      "features": [
+        {
+          "kind": "extrude",
+          "value": 10,
+          "sketch": "bracketRight"
+        }
+      ],
+      "color": "#3D3027"
+    },
+    {
+      "name": "Cột trước đỡ mái",
+      "repeat": 2,
+      "xyz": [
+        "=15+i*450",
+        15,
+        978
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 6,
+        "height": 302
+      },
+      "color": "#46382D"
+    },
+    {
+      "name": "Cột sau đỡ mái",
+      "repeat": 2,
+      "xyz": [
+        "=i*450",
+        270,
+        978
+      ],
+      "shape": {
+        "kind": "box",
+        "length": 30,
+        "width": 30,
+        "height": 302
+      },
+      "color": "#302925"
+    },
+    {
+      "name": "Viền đồng dưới mái",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof0",
+          "second": "roof1"
+        }
+      ],
+      "color": "#806745"
+    },
+    {
+      "name": "Mái từ 1282 đến 1286 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof1",
+          "second": "roof2"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1286 đến 1292 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof2",
+          "second": "roof3"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1292 đến 1301 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof3",
+          "second": "roof4"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1301 đến 1314 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof4",
+          "second": "roof5"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1314 đến 1332 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof5",
+          "second": "roof6"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1332 đến 1352 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof6",
+          "second": "roof7"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1352 đến 1374 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof7",
+          "second": "roof8"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1374 đến 1398 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof8",
+          "second": "roof9"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1398 đến 1423 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof9",
+          "second": "roof10"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1423 đến 1451 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof10",
+          "second": "roof11"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Mái từ 1451 đến 1480 mm",
+      "features": [
+        {
+          "kind": "loft",
+          "sketch": "roof11",
+          "second": "roof12"
+        }
+      ],
+      "color": "#554634"
+    },
+    {
+      "name": "Đầu mái hất lên trước trái",
+      "features": [
+        {
+          "kind": "extrude",
+          "sketch": "hookFrontLeft",
+          "value": 5
+        }
+      ],
+      "color": "#514131"
+    },
+    {
+      "name": "Đầu mái hất lên trước phải",
+      "features": [
+        {
+          "kind": "extrude",
+          "sketch": "hookFrontRight",
+          "value": 5
+        }
+      ],
+      "color": "#514131"
+    },
+    {
+      "name": "Đầu mái hất lên sau trái",
+      "features": [
+        {
+          "kind": "extrude",
+          "sketch": "hookRearLeft",
+          "value": 5
+        }
+      ],
+      "color": "#514131"
+    },
+    {
+      "name": "Đầu mái hất lên sau phải",
+      "features": [
+        {
+          "kind": "extrude",
+          "sketch": "hookRearRight",
+          "value": 5
+        }
+      ],
+      "color": "#514131"
+    },
+    {
+      "name": "Ty treo chuông trái",
+      "repeat": 2,
+      "xyz": [
+        -24,
+        "=-21+i*342",
+        1269
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 2,
+        "height": 11
+      },
+      "color": "#78603C"
+    },
+    {
+      "name": "Ty treo chuông phải",
+      "repeat": 2,
+      "xyz": [
+        504,
+        "=-21+i*342",
+        1269
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 2,
+        "height": 11
+      },
+      "color": "#78603C"
+    },
+    {
+      "name": "Chuông mái trái",
+      "repeat": 2,
+      "rod": {
+        "from": [
+          -24,
+          "=-21+i*342",
+          1250
+        ],
+        "to": [
+          -24,
+          "=-21+i*342",
+          1269
+        ],
+        "radius": 8,
+        "radius2": 3
+      },
+      "color": "#79613A"
+    },
+    {
+      "name": "Chuông mái phải",
+      "repeat": 2,
+      "rod": {
+        "from": [
+          504,
+          "=-21+i*342",
+          1250
+        ],
+        "to": [
+          504,
+          "=-21+i*342",
+          1269
+        ],
+        "radius": 8,
+        "radius2": 3
+      },
+      "color": "#79613A"
+    },
+    {
+      "name": "Đế chóp mái",
+      "xyz": [
+        240,
+        150,
+        1480
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 25,
+        "height": 10
+      },
+      "color": "#55432C"
+    },
+    {
+      "name": "Cổ chóp mái",
+      "xyz": [
+        240,
+        150,
+        1490
+      ],
+      "shape": {
+        "kind": "cylinder",
+        "radius": 11,
+        "height": 15
+      },
+      "color": "#80673F"
+    },
+    {
+      "name": "Quả cầu chóp mái",
+      "xyz": [
+        240,
+        150,
+        1515
+      ],
+      "shape": {
+        "kind": "sphere",
+        "radius": 12
+      },
+      "color": "#8D7245"
+    },
+    {
+      "name": "Kim chóp mái",
+      "rod": {
+        "from": [
+          240,
+          150,
+          1525
+        ],
+        "to": [
+          240,
+          150,
+          1600
+        ],
+        "radius": 6,
+        "radius2": 0.7
+      },
+      "color": "#65543C"
+    }
+  ],
+  "expect": {
+    "size": [
+      560,
+      368,
+      1600
+    ],
+    "count": 75
+  }
+}

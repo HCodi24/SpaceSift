@@ -1,0 +1,98 @@
+{
+  "usage": {
+    "input_tokens": 109799,
+    "cached_input_tokens": 97418,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 691,
+    "reasoning_output_tokens": 238
+  },
+  "calls": [
+    {
+      "server": "spacesift",
+      "tool": "analyze_image",
+      "args": {
+        "image_id": "photo"
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8\",\"cached\":false,\"color\":\"RGB8\",\"depth_status\":\"ready\",\"depth_type\":\"relative_inverse\",\"format\":\"image/jpeg\",\"height\":624,\"image_id\":\"photo\",\"model\":\"depth-anything-v2-small-quantized\",\"revision\":\"4472b7362082ad9968fee890ca0f1e5aca36b93d\",\"transform\":{\"input_wh\":[350,518],\"padding_ltrb\":[0,0,0,0],\"scale_xy\":[0.8413461538461539,0.8301282051282052]},\"warnings\":[\"Relative to this image only. Higher and brighter means closer. Not metric.\"],\"width\":416}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8",
+        "a": [
+          0.384,
+          0.735,
+          0.406,
+          0.762
+        ],
+        "b": [
+          0.256,
+          0.729,
+          0.276,
+          0.756
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[159,458,169,476],\"iqr\":0.008622586727142334,\"median\":0.7420831322669983,\"sampled\":180,\"valid\":180,\"warnings\":[]},\"analysis_id\":\"8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8\",\"b\":{\"bounds_px\":[106,454,115,472],\"iqr\":0.004112511873245239,\"median\":0.3849034905433655,\"sampled\":162,\"valid\":162,\"warnings\":[]},\"closer\":\"a\",\"reason\":\"median_inverse_depth\",\"summary\":\"Region A appears closer to the camera than B.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8",
+        "a": [
+          0.854,
+          0.72,
+          0.873,
+          0.746
+        ],
+        "b": [
+          0.549,
+          0.692,
+          0.567,
+          0.722
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[355,449,364,466],\"iqr\":0.008054375648498535,\"median\":0.5038652420043945,\"sampled\":153,\"valid\":153,\"warnings\":[]},\"analysis_id\":\"8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8\",\"b\":{\"bounds_px\":[228,431,236,451],\"iqr\":0.35621166229248047,\"median\":0.3032994270324707,\"sampled\":160,\"valid\":160,\"warnings\":[\"possible_mixed_depths\"]},\"closer\":\"unknown\",\"reason\":\"mixed_depths\",\"summary\":\"The depth order cannot be determined reliably.\"}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "inspect_region",
+      "args": {
+        "analysis_id": "8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8",
+        "box": [
+          0.141,
+          0.097,
+          0.618,
+          0.487
+        ]
+      },
+      "status": "completed",
+      "result": "{\"analysis_id\":\"8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8\",\"bounds_px\":[58,60,258,304],\"depth_type\":\"relative_inverse\",\"iqr\":0.29297494888305664,\"median\":0.1289697289466858,\"sampled\":16384,\"valid\":16384,\"warnings\":[\"possible_mixed_depths\"]}"
+    },
+    {
+      "server": "spacesift",
+      "tool": "compare_regions",
+      "args": {
+        "analysis_id": "8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8",
+        "a": [
+          0.854,
+          0.72,
+          0.873,
+          0.746
+        ],
+        "b": [
+          0.547,
+          0.714,
+          0.558,
+          0.727
+        ]
+      },
+      "status": "completed",
+      "result": "{\"a\":{\"bounds_px\":[355,449,364,466],\"iqr\":0.008054375648498535,\"median\":0.5038652420043945,\"sampled\":153,\"valid\":153,\"warnings\":[]},\"analysis_id\":\"8fc304f9-5f4b-4fcd-84de-e3fb4004e6d8\",\"b\":{\"bounds_px\":[227,445,233,454],\"iqr\":0.005014002323150635,\"median\":0.2850310504436493,\"sampled\":54,\"valid\":54,\"warnings\":[]},\"closer\":\"a\",\"reason\":\"median_inverse_depth\",\"summary\":\"Region A appears closer to the camera than B.\"}"
+    }
+  ]
+}

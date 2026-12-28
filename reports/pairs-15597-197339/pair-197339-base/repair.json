@@ -1,0 +1,10 @@
+{
+  "usage": {
+    "input_tokens": 16193,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2684,
+    "reasoning_output_tokens": 540
+  },
+  "calls": []
+}

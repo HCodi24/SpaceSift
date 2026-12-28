@@ -5,6 +5,7 @@ use rmcp::{RoleServer, service::RequestContext};
 use std::{path::PathBuf, time::Duration};
 use tokio::sync::Mutex;
 mod depth;
+mod geometry;
 mod photo;
 mod regions;
 
@@ -18,8 +19,7 @@ use rmcp::{
 use serde_json::json;
 use std::{collections::HashMap, env, path::Path, sync::Arc};
 
-const USAGE: &str =
-    "spacesift --version | spacesift serve [--model <onnx>] [--image <id> <local-file>]...";
+const USAGE: &str = "spacesift --version | spacesift serve [--model <onnx>] [--review <sheet>] [--image <id> <local-file>]...";
 const MAX_FILES: usize = 4;
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
@@ -46,6 +46,9 @@ struct Compare {
     analysis_id: String,
     a: [f64; 4],
     b: [f64; 4],
+    /// Up to seven additional [a,b] pairs. Batch replies follow input order.
+    #[serde(default)]
+    extra: Vec<[[f64; 4]; 2]>,
 }
 
 struct SpaceSift {
@@ -56,8 +59,13 @@ struct SpaceSift {
 impl SpaceSift {
     fn start(mut args: impl Iterator<Item = String>) -> Result<Self, &'static str> {
         let mut model = None;
+        let mut review = None;
         let mut photos = HashMap::new();
         while let Some(flag) = args.next() {
+            if flag == "--review" && review.is_none() {
+                review = Some(args.next().ok_or(USAGE)?);
+                continue;
+            }
             if flag == "--model" && model.is_none() {
                 model = Some(PathBuf::from(args.next().ok_or(USAGE)?));
                 continue;
@@ -82,9 +90,14 @@ impl SpaceSift {
             }
             photos.insert(id, photo::Photo::load(Path::new(&path)).map(Arc::new));
         }
+        let mut engine = Engine::new(model);
+        // A review sheet is never granted an image ID or used for inference.
+        engine.views = review
+            .and_then(|path| photo::Photo::load(Path::new(&path)).ok()?.decode().ok())
+            .and_then(geometry::views);
         Ok(Self {
             photos,
-            engine: Arc::new(Mutex::new(Engine::new(model))),
+            engine: Arc::new(Mutex::new(engine)),
         })
     }
 }
@@ -121,8 +134,9 @@ impl SpaceSift {
             Some(Err(code)) => return Ok(failed(code)),
             None => return Ok(failed("image_not_granted")),
         };
-        let Ok(mut engine) = self.engine.clone().try_lock_owned() else {
-            return Ok(failed("decoder_busy"));
+        let mut engine = tokio::select! {
+            _ = ctx.ct.cancelled() => return Ok(failed("cancelled")),
+            lock = self.engine.clone().lock_owned() => lock,
         };
         let Ok(options) = RunOptions::new() else {
             return Ok(failed("runtime_unavailable"));
@@ -152,9 +166,7 @@ impl SpaceSift {
         &self,
         Parameters(args): Parameters<Inspect>,
     ) -> Result<CallToolResult, rmcp::ErrorData> {
-        let Ok(engine) = self.engine.clone().try_lock_owned() else {
-            return Ok(failed("decoder_busy"));
-        };
+        let engine = self.engine.clone().lock_owned().await;
         let reply = tokio::task::spawn_blocking(move || -> Reply {
             engine.find(&args.analysis_id)?.inspect(args.area)
         })
@@ -175,9 +187,20 @@ impl SpaceSift {
         &self,
         Parameters(args): Parameters<Compare>,
     ) -> Result<CallToolResult, rmcp::ErrorData> {
-        let Ok(engine) = self.engine.try_lock() else {
-            return Ok(failed("decoder_busy"));
-        };
+        if args.extra.len() > 7 {
+            return Ok(failed("too_many_pairs"));
+        }
+        let engine = self.engine.lock().await;
+        if !args.extra.is_empty() {
+            let result = engine.find(&args.analysis_id).map(|entry| {
+                let pairs: Vec<_> = std::iter::once([args.a, args.b])
+                    .chain(args.extra)
+                    .map(|[a, b]| entry.compact(a, b))
+                    .collect();
+                CallToolResult::structured(json!({"pairs":pairs}))
+            });
+            return Ok(result.unwrap_or_else(failed));
+        }
         Ok(engine
             .find(&args.analysis_id)
             .and_then(|entry| entry.compare(args.a, args.b))
