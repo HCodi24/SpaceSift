@@ -49,6 +49,16 @@ struct Region {
 }
 
 impl DepthMap {
+    /// Row-major cell medians. Suppress areas mixing several depth layers.
+    pub fn grid(&self) -> [[Option<u8>; 4]; 4] {
+        std::array::from_fn(|y| std::array::from_fn(|x| {
+            let l = x as f64 / 4.;
+            let t = y as f64 / 4.;
+            let cell = self.stats([l,t,l+0.25,t+0.25]).ok()?;
+            if cell.iqr? > 0.12 { return None; }
+            Some((cell.median? * 100.).round() as u8)
+        }))
+    }
     fn stats(&self, area: [f64; 4]) -> Result<Region, &'static str> {
         let [l, t, r, b] = bounds(area, self.width, self.height)?;
         if self.values.len() as u64 != u64::from(self.width) * u64::from(self.height) {

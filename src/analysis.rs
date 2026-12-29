@@ -15,12 +15,14 @@ pub type Reply = Result<CallToolResult, &'static str>;
 
 #[derive(Default)]
 pub struct Engine {
+    pub views: Option<crate::geometry::Views>,
     pub model: Option<PathBuf>,
     session: Option<Session>,
     entries: VecDeque<Analysis>,
 }
 
 pub struct Analysis {
+    outline: serde_json::Value,
     id: String,
     image_id: String,
     rgb: RgbImage,
@@ -41,6 +43,13 @@ fn picture(mut result: CallToolResult, image: DynamicImage) -> Reply {
 }
 
 impl Analysis {
+    pub fn compact(&self, a: [f64; 4], b: [f64; 4]) -> serde_json::Value {
+        match self.depth.compare(a, b) {
+            Ok(v) => json!({"closer":v["closer"],"reason":v["reason"]}),
+            Err(code) => json!({"error":code}),
+        }
+    }
+
     pub fn inspect(&self, area: [f64; 4]) -> Reply {
         let [x, y, r, b] = regions::bounds(area, self.depth.width, self.depth.height)?;
         let crop = image::imageops::crop_imm(&self.rgb, x, y, r - x, b - y).to_image();
@@ -64,6 +73,8 @@ impl Analysis {
             "format":photo.format.to_mime_type(),"color":"RGB8","cached":cached,
             "model":"depth-anything-v2-small-quantized","revision":depth::REVISION,
             "depth_status":"ready","depth_type":"relative_inverse",
+            "edges_2d":self.outline,
+            "near_pct_grid":self.depth.grid(),
             "warnings":["Relative to this image only. Higher and brighter means closer. Not metric."],
             "transform":{"input_wh":[w,h],"scale_xy":[w as f64/width as f64,h as f64/height as f64],"padding_ltrb":[0,0,0,0]}
         }));
@@ -103,11 +114,17 @@ impl Engine {
             return entry.describe(photo, preview, true);
         }
         let rgb = photo.decode()?;
+        let outline =
+            crate::geometry::report(crate::geometry::extract(&rgb).as_ref(), self.views.as_ref());
         let Some(path) = &self.model else {
-            return Ok(CallToolResult::structured(json!({
+            let mut metadata = json!({
                 "image_id":image_id,"format":photo.format.to_mime_type(),
                 "width":rgb.width(),"height":rgb.height(),"color":"RGB8","depth_status":"model_unavailable"
-            })));
+            });
+            if !outline.is_null() {
+                metadata["edges_2d"] = outline;
+            }
+            return Ok(CallToolResult::structured(metadata));
         };
         let session = match self.session.as_mut() {
             Some(s) => s,
@@ -115,6 +132,7 @@ impl Engine {
         };
         let map = depth::infer(session, &rgb, options)?;
         let entry = Analysis {
+            outline,
             id: Uuid::new_v4().to_string(),
             image_id,
             rgb,

@@ -24,6 +24,9 @@ impl Client {
     pub fn launch(exe: &Path, model: Option<&Path>, files: &[(&str, &Path)]) -> Self {
         let mut cmd = Command::new(exe);
         cmd.arg("serve");
+        Self::configured(cmd, model, files)
+    }
+    pub fn configured(mut cmd: Command, model: Option<&Path>, files: &[(&str, &Path)]) -> Self {
         if let Some(file) = model {
             cmd.arg("--model").arg(file);
         }
