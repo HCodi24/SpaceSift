@@ -1,0 +1,28 @@
+{
+ "name": "15597-base",
+ "calls": [
+  {
+   "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+   "ms": 327100,
+   "reasoning_chars": 156002,
+   "logs": [],
+   "events": {
+    "status": 1,
+    "heartbeat": 110,
+    "reasoning": 17111,
+    "delta": 1440,
+    "done": 1
+   }
+  }
+ ],
+ "status": "built",
+ "chat": "96e2afce-c2c4-4e5e-aec3-a5467e06513a",
+ "measured": "61 Part · 679.971 × 739.908 × 1149.794 mm · lệch 0,21 mm so với dự tính 680 × 740 × 1150 mm · Σ 41.081.239 mm³",
+ "parts": 61,
+ "size": [
+  680,
+  739.9,
+  1149.8
+ ],
+ "seconds": 330
+}

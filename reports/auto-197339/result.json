@@ -1,0 +1,17 @@
+{
+  "code": "auto-197339",
+  "config": "gpt-6.2-sol-medium-auto-preflight",
+  "firstError": "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      0,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      1,\n      \"plane\",\n      \"label\"\n    ],",
+  "reviewError": "Không dựng được Nền sẫm của nẹp yếm trước. Kiểm tra biên kín, hướng đùn, giao nhau và kích thước.",
+  "status": "built",
+  "parts": 39,
+  "size": [
+    1040,
+    620,
+    1108.16
+  ],
+  "calls": 0,
+  "repairs": 1,
+  "reviews": 1,
+  "seconds": 369.1
+}

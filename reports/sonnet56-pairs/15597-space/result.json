@@ -1,0 +1,54 @@
+{
+ "name": "15597-space",
+ "calls": [
+  {
+   "model": "claude-sonnet-5-6",
+   "tools": [],
+   "ms": 74610,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6263,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 11632,
+    "output_tokens_details": {
+     "thinking_tokens": 5701
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 6263,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 11632,
+      "cache_read_input_tokens": 649,
+      "cache_creation_input_tokens": 6263,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 6263
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "cost_usd": 0.1414409
+  }
+ ],
+ "status": "built",
+ "measured": "51 Part · 666 × 827.61 × 1174.426 mm · Σ 34.362.677 mm³",
+ "parts": 51,
+ "size": [
+  666,
+  827.6,
+  1174.4
+ ],
+ "seconds": 79
+}

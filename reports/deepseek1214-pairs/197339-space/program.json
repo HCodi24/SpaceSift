@@ -1,0 +1,992 @@
+{
+ "op": "program",
+ "parameters": {
+  "L": 860,
+  "W": 560,
+  "H": 750,
+  "TOP_T": 28,
+  "CARRIER_T": 26,
+  "INSET": 50,
+  "RAIL_T": 28,
+  "APRON_BOTTOM": 610,
+  "APRON_TOP": 714,
+  "OPEN_X0": 235,
+  "OPEN_X1": 625,
+  "OPEN_Y0": 130,
+  "OPEN_Y1": 430,
+  "SHAFT_BOTTOM": 70,
+  "SHAFT_TOP": 650,
+  "CAP_BOTTOM": 662,
+  "FOOT_H": 76
+ },
+ "sketches": [
+  {
+   "key": "topRim",
+   "name": "Viền đồng quanh nắp",
+   "plane": {
+    "label": "Mặt trên",
+    "origin": [
+     0,
+     0,
+     746
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      227,
+      122
+     ],
+     "b": [
+      633,
+      438
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      235,
+      130
+     ],
+     "b": [
+      625,
+      430
+     ]
+    }
+   ]
+  },
+  {
+   "key": "topMolding",
+   "name": "Gờ đồng mặt bàn",
+   "plane": {
+    "label": "Dưới mặt bàn",
+    "origin": [
+     0,
+     0,
+     712
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      860,
+      560
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      12,
+      12
+     ],
+     "b": [
+      848,
+      548
+     ]
+    }
+   ]
+  },
+  {
+   "key": "wellLiner",
+   "name": "Thành khoang mở",
+   "plane": {
+    "label": "Đáy khoang",
+    "origin": [
+     0,
+     0,
+     684
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      235,
+      130
+     ],
+     "b": [
+      625,
+      430
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      243,
+      138
+     ],
+     "b": [
+      617,
+      422
+     ]
+    }
+   ]
+  },
+  {
+   "key": "apronBead",
+   "name": "Viền hạt đồng chân diềm",
+   "plane": {
+    "label": "Chân diềm",
+    "origin": [
+     0,
+     0,
+     604
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      30,
+      30
+     ],
+     "b": [
+      830,
+      530
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      36,
+      36
+     ],
+     "b": [
+      824,
+      524
+     ]
+    }
+   ]
+  },
+  {
+   "key": "panelBody",
+   "name": "Thân nắp nghiêng",
+   "plane": {
+    "label": "Mặt sau nắp",
+    "origin": [
+     237,
+     144.4,
+     742.3
+    ],
+    "normal": [
+     0,
+     -0.83867,
+     0.54464
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      386,
+      296
+     ]
+    }
+   ]
+  },
+  {
+   "key": "panelField",
+   "name": "Ô marquetry khoét lưới",
+   "plane": {
+    "label": "Mặt trước nắp",
+    "origin": [
+     237,
+     130.98,
+     751.01
+    ],
+    "normal": [
+     0,
+     -0.83867,
+     0.54464
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      14,
+      14
+     ],
+     "b": [
+      372,
+      282
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      27,
+      27
+     ],
+     "b": [
+      45,
+      45
+     ],
+     "grid": [
+      10,
+      8,
+      34,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "key": "panelFrame",
+   "name": "Khung đồng nắp",
+   "plane": {
+    "label": "Mặt trước nắp",
+    "origin": [
+     237,
+     130.98,
+     751.01
+    ],
+    "normal": [
+     0,
+     -0.83867,
+     0.54464
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      8,
+      8
+     ],
+     "b": [
+      378,
+      288
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      15,
+      15
+     ],
+     "b": [
+      371,
+      281
+     ]
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Mặt gỗ trái",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X0",
+    "width": "=W",
+    "height": "=CARRIER_T"
+   },
+   "xyz": [
+    0,
+    0,
+    "=H-TOP_T"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Mặt gỗ phải",
+   "shape": {
+    "kind": "box",
+    "length": "=L-OPEN_X1",
+    "width": "=W",
+    "height": "=CARRIER_T"
+   },
+   "xyz": [
+    "=OPEN_X1",
+    0,
+    "=H-TOP_T"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Cầu gỗ trước",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X1-OPEN_X0",
+    "width": "=OPEN_Y0",
+    "height": "=CARRIER_T"
+   },
+   "xyz": [
+    "=OPEN_X0",
+    0,
+    "=H-TOP_T"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Cầu gỗ sau",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X1-OPEN_X0",
+    "width": "=W-OPEN_Y1",
+    "height": "=CARRIER_T"
+   },
+   "xyz": [
+    "=OPEN_X0",
+    "=OPEN_Y1",
+    "=H-TOP_T"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Marquetry trái trước",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X0-52",
+    "width": 224,
+    "height": 2
+   },
+   "xyz": [
+    26,
+    28,
+    "=H-2"
+   ],
+   "color": "#AD6428"
+  },
+  {
+   "name": "Marquetry trái sau",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X0-52",
+    "width": 236,
+    "height": 2
+   },
+   "xyz": [
+    26,
+    296,
+    "=H-2"
+   ],
+   "color": "#AD6428"
+  },
+  {
+   "name": "Marquetry phải trước",
+   "shape": {
+    "kind": "box",
+    "length": "=L-OPEN_X1-52",
+    "width": 224,
+    "height": 2
+   },
+   "xyz": [
+    "=OPEN_X1+26",
+    28,
+    "=H-2"
+   ],
+   "color": "#AD6428"
+  },
+  {
+   "name": "Marquetry phải sau",
+   "shape": {
+    "kind": "box",
+    "length": "=L-OPEN_X1-52",
+    "width": 236,
+    "height": 2
+   },
+   "xyz": [
+    "=OPEN_X1+26",
+    296,
+    "=H-2"
+   ],
+   "color": "#AD6428"
+  },
+  {
+   "name": "Marquetry giữa trước",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X1-OPEN_X0-48",
+    "width": 84,
+    "height": 2
+   },
+   "xyz": [
+    "=OPEN_X0+24",
+    18,
+    "=H-2"
+   ],
+   "color": "#A85D24"
+  },
+  {
+   "name": "Marquetry giữa sau",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X1-OPEN_X0-48",
+    "width": "=W-OPEN_Y1-36",
+    "height": 2
+   },
+   "xyz": [
+    "=OPEN_X0+24",
+    "=OPEN_Y1+18",
+    "=H-2"
+   ],
+   "color": "#A85D24"
+  },
+  {
+   "name": "Viền đồng quanh nắp",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 4,
+     "sketch": "topRim"
+    }
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Gờ đồng mặt bàn",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 18,
+     "sketch": "topMolding"
+    }
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Thành khoang mở",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 46,
+     "sketch": "wellLiner"
+    }
+   ],
+   "color": "#3F1B11"
+  },
+  {
+   "name": "Nhung xanh khoang mở",
+   "shape": {
+    "kind": "box",
+    "length": "=OPEN_X1-OPEN_X0-16",
+    "width": "=OPEN_Y1-OPEN_Y0-16",
+    "height": 4
+   },
+   "xyz": [
+    "=OPEN_X0+8",
+    "=OPEN_Y0+8",
+    684
+   ],
+   "color": "#1F5C50"
+  },
+  {
+   "name": "Diềm trước",
+   "shape": {
+    "kind": "box",
+    "length": "=L-2*INSET",
+    "width": "=RAIL_T",
+    "height": "=APRON_TOP-APRON_BOTTOM"
+   },
+   "xyz": [
+    "=INSET",
+    "=INSET-RAIL_T/2",
+    "=APRON_BOTTOM"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Diềm sau",
+   "shape": {
+    "kind": "box",
+    "length": "=L-2*INSET",
+    "width": "=RAIL_T",
+    "height": "=APRON_TOP-APRON_BOTTOM"
+   },
+   "xyz": [
+    "=INSET",
+    "=W-INSET-RAIL_T/2",
+    "=APRON_BOTTOM"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Diềm trái",
+   "shape": {
+    "kind": "box",
+    "length": "=RAIL_T",
+    "width": "=W-2*INSET",
+    "height": "=APRON_TOP-APRON_BOTTOM"
+   },
+   "xyz": [
+    "=INSET-RAIL_T/2",
+    "=INSET",
+    "=APRON_BOTTOM"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Diềm phải",
+   "shape": {
+    "kind": "box",
+    "length": "=RAIL_T",
+    "width": "=W-2*INSET",
+    "height": "=APRON_TOP-APRON_BOTTOM"
+   },
+   "xyz": [
+    "=L-INSET-RAIL_T/2",
+    "=INSET",
+    "=APRON_BOTTOM"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Viền hạt đồng chân diềm",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 10,
+     "sketch": "apronBead"
+    }
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Hoa đồng mặt trước",
+   "repeat": 8,
+   "shape": {
+    "kind": "sphere",
+    "radius": 9
+   },
+   "xyz": [
+    "=110+i*640/7",
+    33,
+    655
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Hoa đồng mặt sau",
+   "repeat": 8,
+   "shape": {
+    "kind": "sphere",
+    "radius": 9
+   },
+   "xyz": [
+    "=110+i*640/7",
+    527,
+    655
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Hoa đồng cạnh trái",
+   "repeat": 4,
+   "shape": {
+    "kind": "sphere",
+    "radius": 9
+   },
+   "xyz": [
+    33,
+    "=115+i*330/3",
+    655
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Hoa đồng cạnh phải",
+   "repeat": 4,
+   "shape": {
+    "kind": "sphere",
+    "radius": 9
+   },
+   "xyz": [
+    827,
+    "=115+i*330/3",
+    655
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Đai góc đồng trước",
+   "repeat": 2,
+   "shape": {
+    "kind": "box",
+    "length": 54,
+    "width": 8,
+    "height": 98
+   },
+   "xyz": [
+    "=INSET-27+i*(L-2*INSET)",
+    29,
+    612
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Đai góc đồng sau",
+   "repeat": 2,
+   "shape": {
+    "kind": "box",
+    "length": 54,
+    "width": 8,
+    "height": 98
+   },
+   "xyz": [
+    "=INSET-27+i*(L-2*INSET)",
+    522,
+    612
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Đai góc đồng trái",
+   "repeat": 2,
+   "shape": {
+    "kind": "box",
+    "length": 8,
+    "width": 54,
+    "height": 98
+   },
+   "xyz": [
+    28,
+    "=INSET-27+i*(W-2*INSET)",
+    612
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Đai góc đồng phải",
+   "repeat": 2,
+   "shape": {
+    "kind": "box",
+    "length": 8,
+    "width": 54,
+    "height": 98
+   },
+   "xyz": [
+    824,
+    "=INSET-27+i*(W-2*INSET)",
+    612
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Quả góc đồng trước",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 11
+   },
+   "xyz": [
+    "=INSET-18+i*(L-2*INSET+36)",
+    "=INSET-18",
+    604
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Quả góc đồng sau",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 11
+   },
+   "xyz": [
+    "=INSET-18+i*(L-2*INSET+36)",
+    "=W-INSET+18",
+    604
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Giọt góc trước",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 6
+   },
+   "xyz": [
+    "=INSET-18+i*(L-2*INSET+36)",
+    "=INSET-18",
+    590
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Giọt góc sau",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 6
+   },
+   "xyz": [
+    "=INSET-18+i*(L-2*INSET+36)",
+    "=W-INSET+18",
+    590
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Hoa lớn cạnh bên",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 15
+   },
+   "xyz": [
+    "=INSET-19+i*(L-2*INSET+38)",
+    "=W/2",
+    660
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Giọt lớn cạnh bên",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 10
+   },
+   "xyz": [
+    "=INSET-19+i*(L-2*INSET+38)",
+    "=W/2",
+    636
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Giọt nhỏ cạnh bên",
+   "repeat": 2,
+   "shape": {
+    "kind": "sphere",
+    "radius": 6
+   },
+   "xyz": [
+    "=INSET-19+i*(L-2*INSET+38)",
+    "=W/2",
+    620
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Chân thuôn trước",
+   "repeat": 2,
+   "rod": {
+    "from": [
+     "=INSET+i*(L-2*INSET)",
+     "=INSET",
+     "=SHAFT_BOTTOM"
+    ],
+    "to": [
+     "=INSET+i*(L-2*INSET)",
+     "=INSET",
+     "=SHAFT_TOP"
+    ],
+    "radius": 11,
+    "radius2": 19
+   },
+   "color": "#4A2114"
+  },
+  {
+   "name": "Chân thuôn sau",
+   "repeat": 2,
+   "rod": {
+    "from": [
+     "=INSET+i*(L-2*INSET)",
+     "=W-INSET",
+     "=SHAFT_BOTTOM"
+    ],
+    "to": [
+     "=INSET+i*(L-2*INSET)",
+     "=W-INSET",
+     "=SHAFT_TOP"
+    ],
+    "radius": 11,
+    "radius2": 19
+   },
+   "color": "#4A2114"
+  },
+  {
+   "name": "Chân đồng trước",
+   "repeat": 2,
+   "rod": {
+    "from": [
+     "=INSET+i*(L-2*INSET)",
+     "=INSET",
+     0
+    ],
+    "to": [
+     "=INSET+i*(L-2*INSET)",
+     "=INSET",
+     "=FOOT_H"
+    ],
+    "radius": 6,
+    "radius2": 13
+   },
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Chân đồng sau",
+   "repeat": 2,
+   "rod": {
+    "from": [
+     "=INSET+i*(L-2*INSET)",
+     "=W-INSET",
+     0
+    ],
+    "to": [
+     "=INSET+i*(L-2*INSET)",
+     "=W-INSET",
+     "=FOOT_H"
+    ],
+    "radius": 6,
+    "radius2": 13
+   },
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Cổ đồng chân trước",
+   "repeat": 2,
+   "shape": {
+    "kind": "cylinder",
+    "radius": 23,
+    "height": 20
+   },
+   "xyz": [
+    "=INSET+i*(L-2*INSET)",
+    "=INSET",
+    "=CAP_BOTTOM-20"
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Cổ đồng chân sau",
+   "repeat": 2,
+   "shape": {
+    "kind": "cylinder",
+    "radius": 23,
+    "height": 20
+   },
+   "xyz": [
+    "=INSET+i*(L-2*INSET)",
+    "=W-INSET",
+    "=CAP_BOTTOM-20"
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Đầu chân trước",
+   "repeat": 2,
+   "shape": {
+    "kind": "box",
+    "length": 46,
+    "width": 46,
+    "height": "=APRON_TOP-CAP_BOTTOM"
+   },
+   "xyz": [
+    "=INSET-23+i*(L-2*INSET)",
+    "=INSET-23",
+    "=CAP_BOTTOM"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Đầu chân sau",
+   "repeat": 2,
+   "shape": {
+    "kind": "box",
+    "length": 46,
+    "width": 46,
+    "height": "=APRON_TOP-CAP_BOTTOM"
+   },
+   "xyz": [
+    "=INSET-23+i*(L-2*INSET)",
+    "=W-INSET-23",
+    "=CAP_BOTTOM"
+   ],
+   "color": "#4A2114"
+  },
+  {
+   "name": "Thân nắp nghiêng",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 16,
+     "sketch": "panelBody"
+    }
+   ],
+   "color": "#4A1F14"
+  },
+  {
+   "name": "Mặt marquetry nắp",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 1.2,
+     "sketch": "panelField"
+    }
+   ],
+   "color": "#C37A2D"
+  },
+  {
+   "name": "Khung đồng nắp",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 1.5,
+     "sketch": "panelFrame"
+    }
+   ],
+   "color": "#C6A15B"
+  },
+  {
+   "name": "Bản lề đồng",
+   "repeat": 2,
+   "rod": {
+    "from": [
+     "=280+i*280",
+     135,
+     752
+    ],
+    "to": [
+     "=310+i*280",
+     135,
+     752
+    ],
+    "radius": 3.5
+   },
+   "color": "#C6A15B"
+  }
+ ],
+ "expect": {
+  "size": [
+   860,
+   560,
+   999.3
+  ],
+  "count": 86
+ }
+}

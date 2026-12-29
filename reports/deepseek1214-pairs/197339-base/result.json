@@ -1,0 +1,44 @@
+{
+ "name": "197339-base",
+ "calls": [
+  {
+   "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+   "ms": 263724,
+   "reasoning_chars": 131064,
+   "logs": [],
+   "events": {
+    "status": 1,
+    "heartbeat": 88,
+    "reasoning": 14193,
+    "delta": 648,
+    "done": 1
+   }
+  },
+  {
+   "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+   "ms": 79358,
+   "reasoning_chars": 37548,
+   "logs": [],
+   "events": {
+    "status": 1,
+    "heartbeat": 27,
+    "reasoning": 4007,
+    "delta": 658,
+    "done": 1
+   }
+  }
+ ],
+ "status": "built",
+ "chat": "e067bf16-2767-49c9-ae40-c71d51cbab30",
+ "errors": [
+  "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      1,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      2,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      3,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sketches\",\n      4,\n      \"plane\",\n      \"label\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"i"
+ ],
+ "measured": "58 Part · 980 × 600 × 1060 mm · Σ 28.086.850 mm³",
+ "parts": 58,
+ "size": [
+  980,
+  600,
+  1060
+ ],
+ "seconds": 350
+}

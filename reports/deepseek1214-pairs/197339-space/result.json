@@ -1,0 +1,28 @@
+{
+ "name": "197339-space",
+ "calls": [
+  {
+   "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+   "ms": 498653,
+   "reasoning_chars": 212515,
+   "logs": [],
+   "events": {
+    "status": 1,
+    "heartbeat": 167,
+    "reasoning": 23445,
+    "delta": 1140,
+    "done": 1
+   }
+  }
+ ],
+ "status": "built",
+ "chat": "aec1489f-8a6c-4b19-9a4b-f79726bc763a",
+ "measured": "86 Part · 860 × 560 × 999.261 mm · Σ 23.513.199 mm³",
+ "parts": 86,
+ "size": [
+  860,
+  560,
+  999.3
+ ],
+ "seconds": 505
+}

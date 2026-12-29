@@ -74,6 +74,7 @@ impl Analysis {
             "model":"depth-anything-v2-small-quantized","revision":depth::REVISION,
             "depth_status":"ready","depth_type":"relative_inverse",
             "edges_2d":self.outline,
+            "near_pct_grid":self.depth.grid(),
             "warnings":["Relative to this image only. Higher and brighter means closer. Not metric."],
             "transform":{"input_wh":[w,h],"scale_xy":[w as f64/width as f64,h as f64/height as f64],"padding_ltrb":[0,0,0,0]}
         }));

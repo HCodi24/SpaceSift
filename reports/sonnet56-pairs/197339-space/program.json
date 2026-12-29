@@ -1,0 +1,1757 @@
+{
+ "op": "program",
+ "sketches": [
+  {
+   "key": "topW",
+   "name": "Mặt gỗ",
+   "plane": {
+    "label": "top",
+    "origin": [
+     0,
+     0,
+     720
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "line",
+     "a": [
+      -531.7,
+      -322
+     ],
+     "b": [
+      -282,
+      -322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -282,
+      -322
+     ],
+     "b": [
+      -282,
+      -332
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -282,
+      -332
+     ],
+     "b": [
+      282,
+      -332
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      282,
+      -332
+     ],
+     "b": [
+      282,
+      -322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      282,
+      -322
+     ],
+     "b": [
+      531.7,
+      -322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      531.7,
+      -322
+     ],
+     "b": [
+      557,
+      -296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      557,
+      -296.7
+     ],
+     "b": [
+      557,
+      296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      557,
+      296.7
+     ],
+     "b": [
+      531.7,
+      322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      531.7,
+      322
+     ],
+     "b": [
+      -531.7,
+      322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -531.7,
+      322
+     ],
+     "b": [
+      -557,
+      296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -557,
+      296.7
+     ],
+     "b": [
+      -557,
+      -296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -557,
+      -296.7
+     ],
+     "b": [
+      -531.7,
+      -322
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      -260,
+      -250
+     ],
+     "b": [
+      260,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rim",
+   "name": "Viền đồng",
+   "plane": {
+    "label": "rim",
+    "origin": [
+     0,
+     0,
+     724
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "line",
+     "a": [
+      -535,
+      -330
+     ],
+     "b": [
+      -290,
+      -330
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -290,
+      -330
+     ],
+     "b": [
+      -290,
+      -340
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -290,
+      -340
+     ],
+     "b": [
+      290,
+      -340
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      290,
+      -340
+     ],
+     "b": [
+      290,
+      -330
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      290,
+      -330
+     ],
+     "b": [
+      535,
+      -330
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      535,
+      -330
+     ],
+     "b": [
+      565,
+      -300
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      565,
+      -300
+     ],
+     "b": [
+      565,
+      300
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      565,
+      300
+     ],
+     "b": [
+      535,
+      330
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      535,
+      330
+     ],
+     "b": [
+      -535,
+      330
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -535,
+      330
+     ],
+     "b": [
+      -565,
+      300
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -565,
+      300
+     ],
+     "b": [
+      -565,
+      -300
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -565,
+      -300
+     ],
+     "b": [
+      -535,
+      -330
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -531.7,
+      -322
+     ],
+     "b": [
+      -282,
+      -322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -282,
+      -322
+     ],
+     "b": [
+      -282,
+      -332
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -282,
+      -332
+     ],
+     "b": [
+      282,
+      -332
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      282,
+      -332
+     ],
+     "b": [
+      282,
+      -322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      282,
+      -322
+     ],
+     "b": [
+      531.7,
+      -322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      531.7,
+      -322
+     ],
+     "b": [
+      557,
+      -296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      557,
+      -296.7
+     ],
+     "b": [
+      557,
+      296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      557,
+      296.7
+     ],
+     "b": [
+      531.7,
+      322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      531.7,
+      322
+     ],
+     "b": [
+      -531.7,
+      322
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -531.7,
+      322
+     ],
+     "b": [
+      -557,
+      296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -557,
+      296.7
+     ],
+     "b": [
+      -557,
+      -296.7
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -557,
+      -296.7
+     ],
+     "b": [
+      -531.7,
+      -322
+     ]
+    }
+   ]
+  },
+  {
+   "key": "inlay",
+   "name": "Ô khảm mặt bàn",
+   "plane": {
+    "label": "inlay",
+    "origin": [
+     0,
+     0,
+     750
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -500,
+      -245
+     ],
+     "b": [
+      -300,
+      -15
+     ],
+     "grid": [
+      2,
+      2,
+      800,
+      260
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      -230,
+      -318
+     ],
+     "b": [
+      230,
+      -290
+     ]
+    }
+   ]
+  },
+  {
+   "key": "liner",
+   "name": "Thành hộc",
+   "plane": {
+    "label": "liner",
+    "origin": [
+     0,
+     0,
+     668
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -260,
+      -250
+     ],
+     "b": [
+      260,
+      180
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      -252,
+      -242
+     ],
+     "b": [
+      252,
+      172
+     ]
+    }
+   ]
+  },
+  {
+   "key": "neck",
+   "name": "Gờ lõm",
+   "plane": {
+    "label": "neck",
+    "origin": [
+     0,
+     0,
+     705
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -525,
+      -290
+     ],
+     "b": [
+      525,
+      290
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      -505,
+      -270
+     ],
+     "b": [
+      505,
+      270
+     ]
+    }
+   ]
+  },
+  {
+   "key": "legLo",
+   "name": "Đáy chân",
+   "plane": {
+    "label": "z70",
+    "origin": [
+     0,
+     0,
+     70
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -534,
+      -299
+     ],
+     "b": [
+      -502,
+      -267
+     ]
+    }
+   ]
+  },
+  {
+   "key": "legHi",
+   "name": "Đỉnh chân",
+   "plane": {
+    "label": "z610",
+    "origin": [
+     0,
+     0,
+     610
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -543,
+      -308
+     ],
+     "b": [
+      -493,
+      -258
+     ]
+    }
+   ]
+  },
+  {
+   "key": "shoeLo",
+   "name": "Đáy bọc chân",
+   "plane": {
+    "label": "z0",
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -532,
+      -297
+     ],
+     "b": [
+      -504,
+      -269
+     ]
+    }
+   ]
+  },
+  {
+   "key": "shoeHi",
+   "name": "Đỉnh bọc chân",
+   "plane": {
+    "label": "z70b",
+    "origin": [
+     0,
+     0,
+     70
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -536,
+      -301
+     ],
+     "b": [
+      -500,
+      -265
+     ]
+    }
+   ]
+  },
+  {
+   "key": "frontSide",
+   "name": "Diềm trước hai bên",
+   "plane": {
+    "label": "front",
+    "origin": [
+     0,
+     -292,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "line",
+     "a": [
+      -491,
+      705
+     ],
+     "b": [
+      -491,
+      622
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -491,
+      622
+     ],
+     "b": [
+      -470,
+      628
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -470,
+      628
+     ],
+     "b": [
+      -455,
+      645
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -455,
+      645
+     ],
+     "b": [
+      -270,
+      645
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -270,
+      645
+     ],
+     "b": [
+      -270,
+      705
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -270,
+      705
+     ],
+     "b": [
+      -491,
+      705
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      491,
+      705
+     ],
+     "b": [
+      491,
+      622
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      491,
+      622
+     ],
+     "b": [
+      470,
+      628
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      470,
+      628
+     ],
+     "b": [
+      455,
+      645
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      455,
+      645
+     ],
+     "b": [
+      270,
+      645
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      270,
+      645
+     ],
+     "b": [
+      270,
+      705
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      270,
+      705
+     ],
+     "b": [
+      491,
+      705
+     ]
+    }
+   ]
+  },
+  {
+   "key": "frontRings",
+   "name": "Hoa văn diềm trước",
+   "plane": {
+    "label": "rings",
+    "origin": [
+     0,
+     -310,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "circle",
+     "a": [
+      -435,
+      675
+     ],
+     "b": [
+      -418,
+      675
+     ],
+     "grid": [
+      4,
+      1,
+      40,
+      0
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      -435,
+      675
+     ],
+     "b": [
+      -426,
+      675
+     ],
+     "grid": [
+      4,
+      1,
+      40,
+      0
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      315,
+      675
+     ],
+     "b": [
+      332,
+      675
+     ],
+     "grid": [
+      4,
+      1,
+      40,
+      0
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      315,
+      675
+     ],
+     "b": [
+      324,
+      675
+     ],
+     "grid": [
+      4,
+      1,
+      40,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "drawerGilt",
+   "name": "Phù điêu ngăn kéo",
+   "plane": {
+    "label": "dg",
+    "origin": [
+     0,
+     -318,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -242,
+      655
+     ],
+     "b": [
+      242,
+      693
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      -220,
+      674
+     ],
+     "b": [
+      -207,
+      674
+     ],
+     "grid": [
+      12,
+      1,
+      40,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "endMount",
+   "name": "Phù điêu bên phải",
+   "plane": {
+    "label": "right",
+    "origin": [
+     545,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "line",
+     "a": [
+      -140,
+      712
+     ],
+     "b": [
+      -40,
+      704
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -40,
+      704
+     ],
+     "b": [
+      20,
+      718
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      20,
+      718
+     ],
+     "b": [
+      80,
+      704
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      80,
+      704
+     ],
+     "b": [
+      170,
+      712
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      170,
+      712
+     ],
+     "b": [
+      155,
+      660
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      155,
+      660
+     ],
+     "b": [
+      90,
+      645
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      90,
+      645
+     ],
+     "b": [
+      20,
+      628
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      20,
+      628
+     ],
+     "b": [
+      -50,
+      645
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -50,
+      645
+     ],
+     "b": [
+      -125,
+      640
+     ]
+    },
+    {
+     "kind": "line",
+     "a": [
+      -125,
+      640
+     ],
+     "b": [
+      -140,
+      712
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      -85,
+      678
+     ],
+     "b": [
+      -67,
+      678
+     ],
+     "grid": [
+      2,
+      1,
+      210,
+      0
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      -30,
+      678
+     ],
+     "b": [
+      -18,
+      678
+     ],
+     "grid": [
+      2,
+      1,
+      100,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "endRings",
+   "name": "Hoa văn diềm bên",
+   "plane": {
+    "label": "rightRings",
+    "origin": [
+     545,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "circle",
+     "a": [
+      -225,
+      675
+     ],
+     "b": [
+      -208,
+      675
+     ],
+     "grid": [
+      2,
+      1,
+      45,
+      0
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      -225,
+      675
+     ],
+     "b": [
+      -216,
+      675
+     ],
+     "grid": [
+      2,
+      1,
+      45,
+      0
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      215,
+      675
+     ],
+     "b": [
+      232,
+      675
+     ]
+    },
+    {
+     "kind": "circle",
+     "a": [
+      215,
+      675
+     ],
+     "b": [
+      224,
+      675
+     ]
+    }
+   ]
+  },
+  {
+   "key": "standFrame",
+   "name": "Khung giá đọc",
+   "plane": {
+    "label": "stand",
+    "origin": [
+     0,
+     -262,
+     752
+    ],
+    "normal": [
+     0,
+     -0.819,
+     0.574
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -220,
+      0
+     ],
+     "b": [
+      220,
+      460
+     ]
+    },
+    {
+     "kind": "rect",
+     "a": [
+      -190,
+      30
+     ],
+     "b": [
+      190,
+      430
+     ]
+    }
+   ]
+  },
+  {
+   "key": "standPanel",
+   "name": "Ván giá đọc",
+   "plane": {
+    "label": "stand2",
+    "origin": [
+     0,
+     -262,
+     752
+    ],
+    "normal": [
+     0,
+     -0.819,
+     0.574
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "rect",
+     "a": [
+      -190,
+      30
+     ],
+     "b": [
+      190,
+      430
+     ]
+    }
+   ]
+  },
+  {
+   "key": "standInlay",
+   "name": "Hoa văn khảm",
+   "plane": {
+    "label": "stand3",
+    "origin": [
+     0,
+     -275.1,
+     761.2
+    ],
+    "normal": [
+     0,
+     -0.819,
+     0.574
+    ]
+   },
+   "strokes": [
+    {
+     "kind": "polygon",
+     "a": [
+      -160,
+      60
+     ],
+     "b": [
+      -160,
+      85
+     ],
+     "sides": 4,
+     "grid": [
+      6,
+      7,
+      64,
+      56.5
+     ]
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Mặt bàn gỗ",
+   "color": "#6b2a18",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 30,
+     "sketch": "topW"
+    }
+   ]
+  },
+  {
+   "name": "Viền mặt bàn mạ vàng",
+   "color": "#c9a140",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 20,
+     "sketch": "rim"
+    }
+   ]
+  },
+  {
+   "name": "Ô khảm mặt bàn",
+   "color": "#a85a22",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 1.5,
+     "sketch": "inlay"
+    }
+   ]
+  },
+  {
+   "name": "Đáy hộc lót xanh",
+   "color": "#123f3a",
+   "xyz": [
+    -260,
+    -250,
+    660
+   ],
+   "shape": {
+    "kind": "box",
+    "length": 520,
+    "width": 430,
+    "height": 8
+   }
+  },
+  {
+   "name": "Thành hộc lót xanh",
+   "color": "#123f3a",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 52,
+     "sketch": "liner"
+    }
+   ]
+  },
+  {
+   "name": "Gờ lõm dưới mặt bàn",
+   "color": "#2b100a",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 15,
+     "sketch": "neck"
+    }
+   ]
+  },
+  {
+   "name": "Bốn chân thuôn",
+   "color": "#5a2014",
+   "features": [
+    {
+     "kind": "loft",
+     "sketch": "legLo",
+     "second": "legHi"
+    },
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 1036,
+     "axis": 0
+    },
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 566,
+     "axis": 1
+    }
+   ]
+  },
+  {
+   "name": "Bọc chân mạ vàng",
+   "color": "#c9a140",
+   "features": [
+    {
+     "kind": "loft",
+     "sketch": "shoeLo",
+     "second": "shoeHi"
+    },
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 1036,
+     "axis": 0
+    },
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 566,
+     "axis": 1
+    }
+   ]
+  },
+  {
+   "name": "Đai đầu chân",
+   "color": "#c9a140",
+   "xyz": [
+    -548,
+    -313,
+    610
+   ],
+   "shape": {
+    "kind": "box",
+    "length": 60,
+    "width": 60,
+    "height": 18
+   },
+   "features": [
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 1036,
+     "axis": 0
+    },
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 566,
+     "axis": 1
+    }
+   ]
+  },
+  {
+   "name": "Trụ góc diềm",
+   "color": "#5a2014",
+   "xyz": [
+    -545,
+    -310,
+    628
+   ],
+   "shape": {
+    "kind": "box",
+    "length": 54,
+    "width": 54,
+    "height": 77
+   },
+   "features": [
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 1036,
+     "axis": 0
+    },
+    {
+     "kind": "pattern",
+     "count": 2,
+     "value": 566,
+     "axis": 1
+    }
+   ]
+  },
+  {
+   "name": "Chuỗi viền chân trước",
+   "repeat": 2,
+   "color": "#c9a140",
+   "rod": {
+    "from": [
+     "=-518+i*1036",
+     -302,
+     80
+    ],
+    "to": [
+     "=-518+i*1036",
+     -311,
+     605
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "name": "Chuỗi viền chân sau",
+   "repeat": 2,
+   "color": "#c9a140",
+   "rod": {
+    "from": [
+     "=-518+i*1036",
+     302,
+     80
+    ],
+    "to": [
+     "=-518+i*1036",
+     311,
+     605
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "name": "Diềm trước",
+   "color": "#4a1a10",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 18,
+     "sketch": "frontSide"
+    }
+   ]
+  },
+  {
+   "name": "Mặt ngăn kéo giữa",
+   "color": "#5a2014",
+   "xyz": [
+    -270,
+    -318,
+    642
+   ],
+   "shape": {
+    "kind": "box",
+    "length": 540,
+    "width": 26,
+    "height": 63
+   }
+  },
+  {
+   "name": "Phù điêu ngăn kéo",
+   "color": "#c9a140",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 4,
+     "sketch": "drawerGilt"
+    }
+   ]
+  },
+  {
+   "name": "Hoa văn diềm trước",
+   "color": "#c9a140",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 4,
+     "sketch": "frontRings"
+    }
+   ]
+  },
+  {
+   "name": "Viền dưới ngăn kéo",
+   "color": "#c9a140",
+   "rod": {
+    "from": [
+     -268,
+     -318,
+     639
+    ],
+    "to": [
+     268,
+     -318,
+     639
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "name": "Diềm sau",
+   "color": "#4a1a10",
+   "xyz": [
+    -491,
+    292,
+    642
+   ],
+   "shape": {
+    "kind": "box",
+    "length": 982,
+    "width": 18,
+    "height": 63
+   }
+  },
+  {
+   "name": "Diềm hai bên",
+   "repeat": 2,
+   "color": "#4a1a10",
+   "xyz": [
+    "=-545+i*1072",
+    -256,
+    642
+   ],
+   "shape": {
+    "kind": "box",
+    "length": 18,
+    "width": 512,
+    "height": 63
+   }
+  },
+  {
+   "name": "Phù điêu lớn bên phải",
+   "color": "#d0a843",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 12,
+     "sketch": "endMount"
+    }
+   ]
+  },
+  {
+   "name": "Hoa văn diềm bên phải",
+   "color": "#c9a140",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 4,
+     "sketch": "endRings"
+    }
+   ]
+  },
+  {
+   "name": "Trục tay quay",
+   "color": "#c9a140",
+   "rod": {
+    "from": [
+     557,
+     20,
+     648
+    ],
+    "to": [
+     578,
+     20,
+     648
+    ],
+    "radius": 8
+   }
+  },
+  {
+   "name": "Cần tay quay",
+   "color": "#c9a140",
+   "rod": {
+    "from": [
+     584,
+     20,
+     654
+    ],
+    "to": [
+     584,
+     20,
+     586
+    ],
+    "radius": 6
+   }
+  },
+  {
+   "name": "Núm tay quay",
+   "color": "#c9a140",
+   "xyz": [
+    584,
+    20,
+    567
+   ],
+   "shape": {
+    "kind": "sphere",
+    "radius": 19
+   }
+  },
+  {
+   "name": "Khung giá đọc",
+   "color": "#6b2a18",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 22,
+     "sketch": "standFrame"
+    }
+   ]
+  },
+  {
+   "name": "Ván giá đọc",
+   "color": "#b86a20",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 16,
+     "sketch": "standPanel"
+    }
+   ]
+  },
+  {
+   "name": "Hoa văn khảm giá đọc",
+   "color": "#5c2a10",
+   "features": [
+    {
+     "kind": "extrude",
+     "value": 1,
+     "sketch": "standInlay"
+    }
+   ]
+  },
+  {
+   "name": "Thanh chống giá đọc",
+   "color": "#777066",
+   "rod": {
+    "from": [
+     150,
+     100,
+     675
+    ],
+    "to": [
+     150,
+     -86,
+     991
+    ],
+    "radius": 6
+   }
+  }
+ ]
+}

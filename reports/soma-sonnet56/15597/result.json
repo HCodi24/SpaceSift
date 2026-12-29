@@ -1,0 +1,51 @@
+{
+ "name": "15597",
+ "seconds": 189,
+ "tools": {
+  "mcp__soma__status": 2,
+  "Glob": 2,
+  "mcp__soma__open_model": 1
+ },
+ "tool_errors": [
+  "\"SOMA is open but has not opened the model yet. It may be waiting for the user to answer a question in its window. Ask the user, then call status.\""
+ ],
+ "ok": true,
+ "turns": 6,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 11385,
+  "cache_read_input_tokens": 32589,
+  "output_tokens": 573,
+  "output_tokens_details": {
+   "thinking_tokens": 134
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11385,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 118,
+    "cache_read_input_tokens": 11156,
+    "cache_creation_input_tokens": 229,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 229
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.0545449,
+ "answer": "SOMA đang chờ bạn trả lời câu hỏi trong cửa sổ của nó. Bạn bấm đồng ý cho SOMA thêm file vào `C:\\GitHub\\SpaceSift\\reports\\soma-sonnet56\\15597`, rồi nhắn tôi \"xong\" để tôi dựng tiếp.",
+ "export_error": "The \"path\" argument must be of type string. Received undefined"
+}
