@@ -127,7 +127,7 @@ impl Drop for Cancel {
 
 #[tool_router]
 impl SpaceSift {
-    #[tool(description = "Match 3 to 5 distinct granted views of one object. Returns sparse relative XYZ, supporting image indices and approximate cameras, never mm. Insufficient means use photos only.",
+    #[tool(description = "Match 3 to 5 distinct granted views of one object. Returns sparse relative XYZ, supporting image indices and approximate cameras, never mm. Insufficient means use photos only. foreground detail_boxes are candidate image regions [left,top,right,bottom] in 0..1 for inspect_region, not part labels.",
         annotations(read_only_hint = true, destructive_hint = false, open_world_hint = false))]
     async fn reconstruct_views(&self, Parameters(args): Parameters<Views>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, rmcp::ErrorData> {
         let ids = args.image_ids;

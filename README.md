@@ -17,6 +17,10 @@ cargo test --locked --offline five_images_and_no_ungranted_view
 
 Nếu thiếu biến môi trường, công cụ trả `multiview_disabled`. Rust chỉ truyền khung xám đã kiểm tra và xoay theo EXIF sang tiến trình con qua stdin. Hủy hoặc quá 25 giây sẽ dừng tiến trình con. Kết quả `insufficient` nghĩa là không đủ bằng chứng. Với `sparse`, mỗi mẫu chứa XYZ tương đối và danh sách chỉ số ảnh từ 0. Ba lưới chiếu biểu thị vùng có điểm, không phải đường bao hay kích thước. Tiêu cự giả định bằng cạnh dài đã chuẩn hóa 1600 px. Nền và vật thể lặp có thể gây ghép nhầm. Không dùng cho đo sản xuất.
 
+Khi ghép góc, Rust chuyển RGB đã xoay theo EXIF, giới hạn cạnh dài 1600 pixel. Với vật thể có màu chủ đạo ở giữa ảnh, worker lọc nền và dải dài có vạch trước khi tìm điểm SIFT. Nếu màu không đủ phân biệt, worker dùng toàn ảnh. Mặt nạ chỉ dùng để ghép, không thay đổi ảnh cho analyze_image hoặc inspect_region.
+
+Xem foreground theo chỉ số ảnh từ 0. masked cho biết có dùng mặt nạ, strip cho biết có dải bị loại, kept_pct là phần trăm diện tích còn lại, keys là số điểm đặc trưng. detail_boxes gồm tối đa tám vùng có nhiều biến đổi cục bộ theo nhiều hướng, tọa độ chuẩn hóa trái, trên, phải, dưới. Các vùng này có thể chứa bóng hoặc phản sáng. Khi insufficient, chỉ dùng để kiểm tra ảnh riêng lẻ.
+
 ## Chạy độc lập trên Windows
 
 Trong PowerShell, tại thư mục chứa Cargo.toml, dùng Rust 1.94 trở lên để biên dịch. Chạy tệp đã biên dịch không cần Cargo, Python, Node.js, GPU hay MutiS.

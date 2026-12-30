@@ -18,11 +18,14 @@ pub async fn run(frames: Vec<Arc<Photo>>) -> Result<serde_json::Value, &'static 
         .kill_on_drop(true).spawn().map_err(|_|"multiview_unavailable")?;
     let mut stdin = child.stdin.take().ok_or("worker_stdin")?;
     for photo in frames {
-        let gray = tokio::task::spawn_blocking(move || {
+        let frame = tokio::task::spawn_blocking(move || {
             let rgb = photo.decode()?;
-            Ok::<_, &'static str>(image::imageops::grayscale(&rgb))
+            if rgb.width().max(rgb.height()) <= 1600 { return Ok(rgb); }
+            Ok::<_, &'static str>(image::imageops::thumbnail(&rgb,
+                (1600*rgb.width()/rgb.width().max(rgb.height())).max(1),
+                (1600*rgb.height()/rgb.width().max(rgb.height())).max(1)))
         }).await.map_err(|_|"decode_failed")??;
-        for bytes in [&gray.width().to_le_bytes()[..], &gray.height().to_le_bytes()[..], gray.as_raw()] {
+        for bytes in [&frame.width().to_le_bytes()[..], &frame.height().to_le_bytes()[..], frame.as_raw()] {
             stdin.write_all(bytes).await.map_err(|_|"multiview_unavailable")?;
         }
     }
