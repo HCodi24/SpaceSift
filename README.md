@@ -2,6 +2,21 @@
 
 Máy chủ MCP viết bằng Rust, chạy cục bộ qua stdio. Bản 0.2.0 giải mã JPEG, PNG và WebP, áp dụng hướng EXIF, chuyển sang RGB8 và ước lượng chiều sâu tương đối trên CPU. AI có thể xem vùng và so sánh thứ tự gần–xa trong cùng một ảnh. Kết quả không cho biết kích thước thật hoặc hình dạng mặt khuất.
 
+## Thử nghiệm đa góc
+
+`reconstruct_views` nhận `image_ids` gồm 3–5 ID đã cấp quyền của cùng vật thể. Phải dùng bản vừa biên dịch. Các chức năng từng ảnh vẫn chạy độc lập. Chỉ tính năng đa góc dùng thêm Python với OpenCV và NumPy, đã thử phần xử lý bằng Python 3.13.3, OpenCV 4.12.0 và NumPy 2.2.6.
+
+Trong PowerShell tại thư mục SpaceSift, khi môi trường Python đã có hai thư viện, chạy trước khi mở tiến trình chủ.
+
+```powershell
+$env:SPACESIFT_PYTHON = (Get-Command python).Source
+python -I -c "import cv2,numpy"
+python -B src/test_spacesift_views.py
+cargo test --locked --offline five_images_and_no_ungranted_view
+```
+
+Nếu thiếu biến môi trường, công cụ trả `multiview_disabled`. Rust chỉ truyền khung xám đã kiểm tra và xoay theo EXIF sang tiến trình con qua stdin. Hủy hoặc quá 25 giây sẽ dừng tiến trình con. Kết quả `insufficient` nghĩa là không đủ bằng chứng. Với `sparse`, mỗi mẫu chứa XYZ tương đối và danh sách chỉ số ảnh từ 0. Ba lưới chiếu biểu thị vùng có điểm, không phải đường bao hay kích thước. Tiêu cự giả định bằng cạnh dài đã chuẩn hóa 1600 px. Nền và vật thể lặp có thể gây ghép nhầm. Không dùng cho đo sản xuất.
+
 ## Chạy độc lập trên Windows
 
 Trong PowerShell, tại thư mục chứa Cargo.toml, dùng Rust 1.94 trở lên để biên dịch. Chạy tệp đã biên dịch không cần Cargo, Python, Node.js, GPU hay MutiS.
@@ -58,7 +73,7 @@ Gọi dòng đầu, sau đó thay `ID` trong hai dòng tiếp theo bằng `resul
 
 ## Cấp quyền theo phiên
 
-- Ứng dụng chủ truyền `--image <id> <đường-dẫn-tệp>` khi khởi động. Lặp tối đa 4 lần với các ID khác nhau. ID phân biệt hoa thường, gồm 1–64 chữ cái ASCII, số, dấu gạch ngang hoặc gạch dưới. Chạy `serve` không kèm ảnh vẫn kiểm tra phiên bản và liệt kê công cụ được.
+- Ứng dụng chủ truyền `--image <id> <đường-dẫn-tệp>` khi khởi động. Lặp tối đa 5 lần với các ID khác nhau. ID phân biệt hoa thường, gồm 1–64 chữ cái ASCII, số, dấu gạch ngang hoặc gạch dưới. Chạy `serve` không kèm ảnh vẫn kiểm tra phiên bản và liệt kê công cụ được.
 - Cấp tệp từ thư mục cục bộ do ứng dụng chủ kiểm soát. Máy chủ từ chối liên kết và Windows reparse point trên đường dẫn. Máy chủ đọc bản chụp tệp khi khởi động. Muốn thay ảnh hoặc thu hồi quyền, đóng phiên và khởi động lại với danh sách mới.
 - Dùng `image_id` và `analysis_id` theo phiên. Không đưa đường dẫn, URL, nhãn chấm hoặc nội dung ảnh vào yêu cầu MCP. Không lưu ảnh vào nhật ký hay gửi tới dịch vụ khác.
 - Giới hạn mỗi tệp là 10 MiB, mỗi cạnh 8.192 pixel, toàn ảnh 24 triệu pixel. Khớp định dạng bằng chữ ký tệp và phần mở rộng. Bộ giải mã xử lý một yêu cầu mỗi lần. Khi gặp `decoder_busy`, chờ yêu cầu trước hoàn thành rồi thử lại.

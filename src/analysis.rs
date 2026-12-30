@@ -65,10 +65,12 @@ impl Analysis {
         Ok(CallToolResult::structured(data))
     }
 
-    fn describe(&self, photo: &Photo, preview: bool, cached: bool) -> Reply {
+    fn describe(&self, photo: &Photo, preview: bool, detail: bool, cached: bool) -> Reply {
         let (width, height) = self.rgb.dimensions();
         let [w, h] = depth::input_size(width, height)?;
-        let result = CallToolResult::structured(json!({
+        let (evidence, overlay) = crate::evidence::extract(&self.rgb, Some(&self.depth), detail);
+        let mut result = CallToolResult::structured(json!({
+            "evidence_2d":evidence,
             "image_id":self.image_id,"analysis_id":self.id,"width":width,"height":height,
             "format":photo.format.to_mime_type(),"color":"RGB8","cached":cached,
             "model":"depth-anything-v2-small-quantized","revision":depth::REVISION,
@@ -78,6 +80,9 @@ impl Analysis {
             "warnings":["Relative to this image only. Higher and brighter means closer. Not metric."],
             "transform":{"input_wh":[w,h],"scale_xy":[w as f64/width as f64,h as f64/height as f64],"padding_ltrb":[0,0,0,0]}
         }));
+        if let Some(img) = overlay {
+            result=picture(result,img.into())?;
+        }
         if !preview {
             return Ok(result);
         }
@@ -108,10 +113,11 @@ impl Engine {
         photo: &Photo,
         image_id: String,
         preview: bool,
+        detail: bool,
         options: &RunOptions,
     ) -> Reply {
         if let Some(entry) = self.entries.iter().find(|e| e.image_id == image_id) {
-            return entry.describe(photo, preview, true);
+            return entry.describe(photo, preview, detail, true);
         }
         let rgb = photo.decode()?;
         let outline =
@@ -124,7 +130,15 @@ impl Engine {
             if !outline.is_null() {
                 metadata["edges_2d"] = outline;
             }
-            return Ok(CallToolResult::structured(metadata));
+            let (evidence,overlay)=crate::evidence::extract(&rgb,None,detail);
+            if rgb.width().min(rgb.height()) >= 10 {
+                metadata["evidence_2d"]=evidence;
+            }
+            let result=CallToolResult::structured(metadata);
+            return match overlay {
+                Some(img)=>picture(result,img.into()),
+                None=>Ok(result),
+            };
         };
         let session = match self.session.as_mut() {
             Some(s) => s,
@@ -138,7 +152,7 @@ impl Engine {
             rgb,
             depth: map,
         };
-        let result = entry.describe(photo, preview, false)?;
+        let result = entry.describe(photo, preview, detail, false)?;
         // Bound the combined RGB and f32 depth cache to 24 million source pixels.
         while self
             .entries

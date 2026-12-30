@@ -85,8 +85,8 @@ fn probe_without_files_or_model() {
     let mut client = Client::start(&[]);
     let tools = client.request("tools/list", json!({}));
     let list = tools["result"]["tools"].as_array().unwrap();
-    assert_eq!(list.len(), 3);
-    for name in ["analyze_image", "inspect_region", "compare_regions"] {
+    assert_eq!(list.len(), 4);
+    for name in ["analyze_image", "inspect_region", "compare_regions", "reconstruct_views"] {
         let tool = list.iter().find(|t| t["name"] == name).unwrap();
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
         if name == "analyze_image" {
@@ -94,6 +94,30 @@ fn probe_without_files_or_model() {
         }
     }
     assert_eq!(client.analyze("missing")["error"], "image_not_granted");
+}
+
+#[test]
+fn five_images_and_no_ungranted_view() {
+    let dir=tempfile::tempdir().unwrap();
+    let file=dir.path().join("blank.png");
+    RgbImage::new(120,100).save(&file).unwrap();
+    let ids=["a","b","c","d","e"];
+    let mut client=Client::start(&ids.map(|id|(id,file.as_path())));
+    let detail=client.call("analyze_image",json!({"image_id":"a","detail_preview":true}));
+    assert_eq!(detail["structuredContent"]["evidence_2d"]["edges"][0],"0000000000");
+    assert!(detail["structuredContent"]["evidence_2d"]["near"].is_null());
+    assert!(detail["content"].as_array().unwrap().iter().any(|v|v["type"]=="image"));
+    for (images,code) in [(json!(["a","b","other"]),"image_not_granted"),(json!(["a","b","a"]),"invalid_view_count")] {
+        let reply=client.call("reconstruct_views",json!({"image_ids":images}));
+        assert_eq!(reply["structuredContent"]["error"],code);
+    }
+    let reply=client.call("reconstruct_views",json!({"image_ids":ids}));
+    if std::env::var_os("SPACESIFT_PYTHON").is_some() {
+        assert_eq!(reply["structuredContent"]["status"],"insufficient","{reply}");
+        assert_eq!(reply["structuredContent"]["image_ids"],json!(ids));
+    } else {
+        assert_eq!(reply["structuredContent"]["error"],"multiview_disabled");
+    }
 }
 
 #[test]

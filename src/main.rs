@@ -6,8 +6,10 @@ use std::{path::PathBuf, time::Duration};
 use tokio::sync::Mutex;
 mod depth;
 mod geometry;
+mod evidence;
 mod photo;
 mod regions;
+mod multiview;
 
 use rmcp::{
     ServerHandler, ServiceExt,
@@ -20,7 +22,7 @@ use serde_json::json;
 use std::{collections::HashMap, env, path::Path, sync::Arc};
 
 const USAGE: &str = "spacesift --version | spacesift serve [--model <onnx>] [--review <sheet>] [--image <id> <local-file>]...";
-const MAX_FILES: usize = 4;
+const MAX_FILES: usize = 5;
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -30,6 +32,15 @@ struct Analyze {
     /// Include a grayscale depth thumbnail. Brighter pixels are closer.
     #[serde(default)]
     preview: bool,
+    /// Include an RGB preview shaded by relative depth with local edges emphasized.
+    #[serde(default)]
+    detail_preview: bool,
+}
+
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct Views {
+    image_ids: Vec<String>,
 }
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
@@ -86,7 +97,7 @@ impl SpaceSift {
                 return Err("Duplicate image ID");
             }
             if photos.len() == MAX_FILES {
-                return Err("At most four images per session");
+                return Err("At most five images per session");
             }
             photos.insert(id, photo::Photo::load(Path::new(&path)).map(Arc::new));
         }
@@ -116,6 +127,35 @@ impl Drop for Cancel {
 
 #[tool_router]
 impl SpaceSift {
+    #[tool(description = "Match 3 to 5 distinct granted views of one object. Returns sparse relative XYZ, supporting image indices and approximate cameras, never mm. Insufficient means use photos only.",
+        annotations(read_only_hint = true, destructive_hint = false, open_world_hint = false))]
+    async fn reconstruct_views(&self, Parameters(args): Parameters<Views>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, rmcp::ErrorData> {
+        let ids = args.image_ids;
+        if !(3..=MAX_FILES).contains(&ids.len()) || ids.iter().enumerate().any(|(i,s)| ids[..i].contains(s)) {
+            return Ok(failed("invalid_view_count"));
+        }
+        let mut frames = Vec::new();
+        for id in &ids {
+            match self.photos.get(id) {
+                Some(Ok(photo)) => frames.push(photo.clone()),
+                Some(Err(code)) => return Ok(failed(code)),
+                None => return Ok(failed("image_not_granted")),
+            }
+        }
+        let result = tokio::select! {
+            _ = ctx.ct.cancelled() => return Ok(failed("cancelled")),
+            value = tokio::time::timeout(Duration::from_secs(25), multiview::run(frames)) => value,
+        };
+        Ok(match result {
+            Ok(Ok(mut data)) => {
+                data["image_ids"] = json!(ids);
+                CallToolResult::structured(data)
+            },
+            Ok(Err(code)) => failed(code),
+            Err(_) => failed("analysis_timeout"),
+        })
+    }
+
     #[tool(
         description = "Analyze a granted image ID, returning oriented RGB dimensions and relative inverse depth if a model is configured. Optionally include a preview. Never infer millimetres.",
         annotations(
@@ -144,7 +184,7 @@ impl SpaceSift {
         let cancel = Cancel(Arc::new(options));
         let run = cancel.0.clone();
         let task = tokio::task::spawn_blocking(move || {
-            engine.analyze(&photo, args.image_id, args.preview, &run)
+            engine.analyze(&photo, args.image_id, args.preview, args.detail_preview, &run)
         });
         let reply = tokio::select! {
             _=ctx.ct.cancelled()=> Err("cancelled"),
