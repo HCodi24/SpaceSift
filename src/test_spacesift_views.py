@@ -6,7 +6,7 @@ from spacesift_views import solve, project, report, foreground, read_frames, det
 import io
 import struct
 import cv2 as cv
-from spacesift_views import landmarks, landmark_pairs
+from spacesift_views import landmarks, landmark_pairs, structural_pairs, transfer_support, refine_tracks
 
 
 class CameraTests(unittest.TestCase):
@@ -27,6 +27,36 @@ class CameraTests(unittest.TestCase):
     def test_duplicate_views(self):
         self.assertIsNone(solve(dict.fromkeys(range(5),self.points[0]),self.matches))
 
+    def test_repeated_slots_need_independent_layout(self):
+        a=np.array([[0,0],[200,0],[400,0]],float)
+        d=np.ones((3,128),np.float32)
+        k=np.array(["concavity"]*3)
+        left,right=(a,k,d),(a[::-1]+[45,30],k,d)
+        anchors=self.points[0][:20]
+        found,count=structural_pairs(left,right,anchors,anchors+[45,30])
+        self.assertEqual((found,count),({0:2,1:1,2:0},3))
+        shifted=(right[0]+[4,0],k,d)
+        self.assertEqual(structural_pairs(left,shifted,anchors,anchors+[45,30]),({},0))
+        self.assertEqual(structural_pairs(left,right,anchors[:2],anchors[:2]),({},0))
+        line=np.c_[np.arange(20)*20,np.zeros(20)]
+        self.assertEqual(structural_pairs(left,right,line,line+[45,30]),({},0))
+
+    def test_transfer_checks_both_sides(self):
+        tape=np.zeros((100,100),np.uint8)
+        tape[:,45:55]=255
+        err=np.zeros_like(tape,float)
+        self.assertTrue(transfer_support(tape==0,err,tape,20)[50,50])
+        err[:,55:]=30
+        self.assertFalse(transfer_support(tape==0,err,tape,20).any())
+        self.assertFalse(transfer_support(np.indices(tape.shape)[1]<45,err,tape,20).any())
+
+    def test_multiview_refinement(self):
+        truth=np.array([[1.,2.,6.],[-1.,1.,5.]])
+        poses={i:np.c_[np.eye(3),[i*.35,0,0]] for i in range(4)}
+        tracks={i:project(truth,p)[0] for i,p in poses.items()}
+        tracks[3][0]=np.nan
+        np.testing.assert_allclose(refine_tracks(truth+.1,poses,tracks),truth,atol=1e-7)
+
     def test_structural_points_ignore_tape_and_find_neighboring_notches(self):
         mask=np.zeros((400,400),np.uint8)
         mask[40:360,40:360]=255
@@ -42,6 +72,7 @@ class CameraTests(unittest.TestCase):
         cv.circle(rgb,(160,220),15,(245,245,245),2)
         xy,kinds,_=landmarks(rgb,mask,tape)
         pixels=xy/4+200
+        self.assertEqual(sum(kinds=="concavity"),2)
         for x in [120,230]:
             self.assertTrue(any(np.linalg.norm(p-[x,114])<15 for p in pixels[kinds=="concavity"]))
         self.assertTrue(any(np.linalg.norm(p-[160,220])<5 for p in pixels[kinds=="circle"]))

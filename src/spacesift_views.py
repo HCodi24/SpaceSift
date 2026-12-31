@@ -315,6 +315,7 @@ def landmarks(rgb,mask,ruler):
         # A global convex hull merges adjacent notches along a straight wall.
         # Look for short mouths across empty space between two observed lips.
         vertices=poly[:,0].astype(float)
+        mouths=[]
         for start,a in enumerate(vertices):
             for n in range(3,min(11,len(vertices)-1)):
                 arc=vertices[(start+np.arange(n+1))%len(vertices)]
@@ -323,11 +324,24 @@ def landmarks(rgb,mask,ruler):
                 if not .025*size<width<.16*size:
                     continue
                 u,v=np.rint(np.linspace(a,arc[-1],13)).astype(int).T
-                if not safe[v,u].all() or mask[v[2:-2],u[2:-2]].any():
+                if (not safe[v,u].all() or mask[v[2:-2],u[2:-2]].any()
+                        or ruler[arc[:,1].astype(int),arc[:,0].astype(int)].any()):
                     continue
                 depth=(arc-a)@[dy,-dx]/width
-                if depth.min()>=-1 and .025*size<depth.max()<2.5*width:
-                    add(*arc[depth.argmax()],"concavity")
+                if depth.min()>=-1 and .025*size<depth.max()<3*width:
+                    # A lip can be paired with several points on the opposite
+                    # side. Prefer the full recess, with its base near mid-span.
+                    along=(arc-a)@[dx,dy]/width**2
+                    if along.min()<-.35 or along.max()>1.35:
+                        continue
+                    score=depth*(1-.6*abs(along-.5))
+                    edges=set((start+np.arange(n))%len(vertices))
+                    mouths.append((score.max(),edges,arc[score.argmax()]))
+        occupied=set()
+        for _,edges,base in sorted(mouths,key=lambda item:item[0],reverse=True):
+            if not occupied.intersection(edges):
+                add(*base,"concavity")
+                occupied.update(edges)
     # Bound Hough cost on large frames. Reject circles on silhouettes and tape.
     scale=min(1.,800/size)
     small=cv.resize(local,None,fx=scale,fy=scale,interpolation=cv.INTER_AREA)
@@ -358,12 +372,14 @@ def landmarks(rgb,mask,ruler):
             dot=abs(gx[v,u]*normals[0]+gy[v,u]*normals[1])
             radial=(dot>(20 if dark else 32))&(dot>.85*np.hypot(gx[v,u],gy[v,u]))
             if radial.any(0).mean()>=.625:
-                if dark:
-                    # Require gradients along two axes near the hub. A single
-                    # ridge or reflection alone is poor evidence for a grille.
-                    patch=cv.getRectSubPix(gray,(17,17),(float(x),float(y)))
-                    response=cv.cornerMinEigenVal(patch,7)[3:-3,3:-3]
-                    if response.max()<.005:
+                # Keep textured hubs or a closed, high-contrast rim around
+                # a plain hole. Parallel surface ribs can also vote for circles.
+                patch=cv.getRectSubPix(gray,(17,17),(float(x),float(y)))
+                response=cv.cornerMinEigenVal(patch,7)[3:-3,3:-3]
+                if response.max()<(.005 if dark else .0008):
+                    ring=gray[v,u].astype(float)
+                    contrast=ring[-1]-ring[0]
+                    if max((contrast>18).mean(),(contrast< -18).mean())<.65:
                         continue
                 add(x,y,"circle")
     corners=cv.goodFeaturesToTrack(local,180,.008,max(4,size*.012),
@@ -390,9 +406,72 @@ def landmark_pairs(left,right):
     return result
 
 
+def structural_pairs(left,right,anchors_a,anchors_b):
+    """Use an independently supported layout to disambiguate repeated features."""
+    found=landmark_pairs(left,right)
+    xy,kinds,desc=left
+    uv,types,other=right
+    if not len(xy) or not len(uv):
+        return {},0
+    # Estimate scale, rotation and translation without reflections. A nearly
+    # collinear row of slots alone cannot resolve the object's orientation.
+    if len(anchors_a)<12:
+        seed=list(found.items())
+        if len(seed)<6:
+            return {},0
+        a,b=np.array(seed).T
+        anchors_a,anchors_b=xy[a],uv[b]
+    transform,inliers=cv.estimateAffinePartial2D(anchors_a,anchors_b,ransacReprojThreshold=3.)
+    if transform is None or inliers.sum()<max(6,.65*len(anchors_a)):
+        return found,0
+    support=anchors_a[inliers.ravel()>0]
+    if cv.contourArea(cv.convexHull(support.astype(np.float32)))<.01*1600**2:
+        return {},0
+    predicted=xy@transform[:,:2].T+transform[:,2]
+    found={i:j for i,j in found.items() if np.linalg.norm(predicted[i]-uv[j])<=3}
+    # The neighborhood must be unique in both directions. Test descriptor
+    # agreement as well, so an expected position cannot manufacture a point.
+    dist=np.linalg.norm(predicted[:,None,:]-uv,axis=2)
+    near=(dist<=3)&(kinds[:,None]==types)
+    unique=near&(near.sum(1)[:,None]==1)&(near.sum(0)==1)
+    added=0
+    for i,j in zip(*np.nonzero(unique)):
+        if i in found or j in found.values():
+            continue
+        if np.linalg.norm(desc[i]-other[j])<230:
+            found[int(i)]=int(j)
+            added+=1
+    return found,added
+
+
 def project(x, pose):
     q = x @ pose[:, :3].T + pose[:, 3]
     return q[:, :2] / np.maximum(q[:, 2:], 1e-9), q[:, 2]
+
+
+def refine_tracks(x,poses,tracks):
+    """Re-triangulate with all observations, keeping both baseline cameras fixed."""
+    equations=[]
+    for i,p in poses.items():
+        uv=tracks[i]
+        rows=uv[:,:,None]*p[2]-p[:2]
+        rows[~np.isfinite(uv).all(1)]=0
+        equations.append(rows)
+    system=np.concatenate(equations,axis=1)
+    _,_,vt=np.linalg.svd(system,full_matrices=False)
+    q=vt[:,-1]
+    valid=abs(q[:,3])>1e-9
+    candidate=x.copy()
+    candidate[valid]=q[valid,:3]/q[valid,3:]
+    def cost(points):
+        total=np.zeros(len(points))
+        for i,p in poses.items():
+            uv,z=project(points,p)
+            e=((tracks[i]-uv)**2).sum(1)
+            total+=np.where(np.isfinite(tracks[i][:,0]),np.where(z>0,e,np.inf),0)
+        return total
+    better=cost(candidate)<cost(x)
+    return np.where(better[:,None],candidate,x)
 
 
 def solve(points, matches, focal=1600., diagnostics=None):
@@ -478,6 +557,7 @@ def solve(points, matches, focal=1600., diagnostics=None):
             tracks[c][np.asarray(ids)[accepted]] = uv[accepted]
         if len(poses) < 3:
             continue
+        x=refine_tracks(x,poses,tracks)
         errors = []
         for i, pose in poses.items():
             uv, depth = project(x, pose)
@@ -494,6 +574,25 @@ def solve(points, matches, focal=1600., diagnostics=None):
         if median <= 2 and (best is None or score > best[0]):
             best = score, x[valid], poses, seen[:, valid], median
     return best
+
+
+def transfer_support(shared,error,ruler,radius):
+    """Require independent photometric support on both banks of a tape gap."""
+    rect=cv.minAreaRect(cv.findNonZero(ruler))
+    corners=cv.boxPoints(rect)
+    d=np.roll(corners,-1,axis=0)-corners
+    dx,dy=d[np.argmax(np.linalg.norm(d,axis=1))]
+    y,x=np.ogrid[:shared.shape[0],:shared.shape[1]]
+    side=(x-rect[0][0])*dy>(y-rect[0][1])*dx
+    good=ruler>0
+    window=(2*radius+1,)*2
+    good &= cv.blur(shared.astype(np.float32),window,borderType=cv.BORDER_CONSTANT)>.25
+    for bank in (side,~side):
+        region=shared&bank
+        count=cv.blur(region.astype(np.float32),window,borderType=cv.BORDER_CONSTANT)
+        diff=cv.blur(error*region,window,borderType=cv.BORDER_CONSTANT)
+        good &= (count>.08)&(diff<count*18)
+    return good
 
 
 def reconstruct(paths, audit, previews=None, diagnostics=None):
@@ -532,9 +631,7 @@ def reconstruct(paths, audit, previews=None, diagnostics=None):
             shared = (usable==255)&(mask>0)
             error = cv.absdiff(rgb,warped).mean(2)
             radius = max(5,round(.05*max(size)))
-            window = (2*radius+1,)*2
-            count = cv.blur(shared.astype(np.float32),window)
-            good = (count>.25)&(cv.blur(error*shared,window)<count*18)
+            good = transfer_support(shared,error,ruler,radius)
             use = good & (usable==255) & (ruler>0) & (state!=3)
             if use.any():
                 preview[use] = warped[use]
@@ -554,18 +651,10 @@ def reconstruct(paths, audit, previews=None, diagnostics=None):
         audit[i]["candidate_xy"]={k:normalized[marks[i][1]==k][:12].round(4).tolist()
                                   for k in ("circle","concavity")}
         points[i]=np.vstack((points[i],marks[i][0]))
-    extra={}
+    extra,layout={},{}
     for a,b in combinations(marks,2):
-        found=landmark_pairs(marks[a],marks[b])
-        # When two frames differ mainly by a crop, new points must agree
-        # with their independently estimated 2D alignment.
-        if found and len(links[a,b])>=20:
-            u,v=np.array(list(links[a,b].items())).T
-            transform,inliers=cv.estimateAffinePartial2D(points[a][u],points[b][v],
-                                                        ransacReprojThreshold=3.)
-            if transform is not None and inliers.sum()>=.65*len(u):
-                found={i:j for i,j in found.items() if np.linalg.norm(
-                    transform[:,:2]@marks[a][0][i]+transform[:,2]-marks[b][0][j])<=3}
+        u,v=np.asarray(list(links[a,b].items()),dtype=int).reshape(-1,2).T
+        found,layout[a,b]=structural_pairs(marks[a],marks[b],points[a][u],points[b][v])
         extra[a,b]=len(found)
         for u,v in found.items():
             i,j=len(desc[a])+u,len(desc[b])+v
@@ -575,6 +664,7 @@ def reconstruct(paths, audit, previews=None, diagnostics=None):
     if diagnostics is not None:
         for check in diagnostics:
             check["landmark_matches"]=extra.get(tuple(check["views"]),0)
+            check["layout_matches"]=layout.get(tuple(check["views"]),0)
     used = result[2] if result else {}
     for i in points.keys() - used.keys():
         rejected[i] = "no_reliable_baseline_or_tracks"
